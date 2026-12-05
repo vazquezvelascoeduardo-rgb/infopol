@@ -149,9 +149,10 @@ export default function ZonaTest({ cos: cosProp }: { cos?: Cos }) {
           opcions={[
             { id: 'pl', label: 'Policia Local' },
             { id: 'mossos', label: 'Mossos' },
+            { id: 'ispc', label: 'ISPC' },
           ]}
           valor={cos}
-          onTria={(c) => nav(c === 'mossos' ? '/mossos' : '/policia-local')}
+          onTria={(c) => nav(c === 'ispc' ? '/ispc' : c === 'mossos' ? '/mossos' : '/policia-local')}
           style={{ minWidth: 230 }}
         />
       </div>

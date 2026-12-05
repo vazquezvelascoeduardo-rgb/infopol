@@ -25,7 +25,9 @@ export type ShuffledQuestion = {
 };
 
 export function shuffleQuestion(q: TestQuestion): ShuffledQuestion {
-  const indices = shuffle([0, 1, 2, 3]);
+  // Els tests ISPC poden referir-se a les lletres de les altres opcions.
+  const originals = q.options.map((_, i) => i);
+  const indices = q.id.startsWith('ispc-') ? originals : shuffle(originals);
   const options = indices.map((i) => q.options[i]);
   const correctIndex = indices.indexOf(q.correct);
   return { question: q, options, correctIndex };

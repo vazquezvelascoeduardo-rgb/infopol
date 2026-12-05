@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import type { TestTopic, TestQuestion } from '../../data/tests/types';
 import TestSession from './TestSession';
+import { ISPC_MODULES, topicsForModule } from '../../lib/ispcCatalog';
+
+type Recull = { questions: { font: number; num: number; pag: number | null; text: string; ops: [string, string][]; nota: string }[]; sources: { id: number; name: string }[]; annex: string };
 
 type Topic = { slug: string; title: string; module: string; question_count: number; source_count: number };
 type Access = { user_id: string; email: string; active: boolean };
@@ -11,6 +14,11 @@ type Access = { user_id: string; email: string; active: boolean };
 export default function Ispc() {
   const { user } = useAuth();
   const { slug } = useParams();
+  const [params, setParams] = useSearchParams();
+  const selectedModule = ISPC_MODULES.find(m => m.id === Number(params.get('modul')));
+  const showRecull = !!slug && params.get('vista') === 'recull';
+  const [document, setDocument] = useState<Recull | null>(null);
+  const [query, setQuery] = useState('');
   const [state, setState] = useState<'loading' | 'ready' | 'denied' | 'error'>('loading');
   const [topics, setTopics] = useState<Topic[]>([]);
   const [topic, setTopic] = useState<TestTopic>();
@@ -21,11 +29,11 @@ export default function Ispc() {
   const [busy, setBusy] = useState(false);
   const [reload, setReload] = useState(0);
   const [loadedFor, setLoadedFor] = useState('');
-  const identity = `${user?.id ?? ''}:${slug ?? ''}`;
+  const identity = `${user?.id ?? ''}:${slug ?? ''}:${showRecull}`;
 
   useEffect(() => {
     let active = true;
-    setState('loading'); setTopic(undefined); setAdmin(false); setAccess([]);
+    setState('loading'); setTopic(undefined); setDocument(null); setQuery(''); setAdmin(false); setAccess([]);
     async function load() {
       if (!user || !supabase) { if (active) setState('denied'); return; }
       try {
@@ -39,24 +47,30 @@ export default function Ispc() {
           supabase.from('ispc_topics').select('*').order('slug'),
           supabase.from('ispc_admins').select('user_id').eq('user_id', user.id).maybeSingle(),
         ]);
-        if (catalog.error || role.error) throw catalog.error || role.error;
+        if (catalog.error) throw catalog.error;
         let selected: TestTopic | undefined;
+        let recull: Recull | null = null;
         if (slug) {
           const meta = (catalog.data as Topic[]).find(t => t.slug === slug);
           if (meta) {
-            const result = await supabase.from('ispc_questions').select('id,text,options,correct,reference,explanation').eq('topic_slug', slug).order('id').limit(1000);
-            if (result.error) throw result.error;
-            selected = { slug, title: meta.title, description: 'Material de preparació ISPC · Accés privat', icon: '🔒', accent: '', questions: result.data as TestQuestion[] };
+            if (showRecull) {
+              const result = await supabase.from('ispc_documents').select('questions,sources,annex').eq('topic_slug', slug).maybeSingle();
+              if (result.error) throw result.error;
+              recull = result.data as Recull | null;
+            } else {
+              const result = await supabase.from('ispc_questions').select('id,text,options,correct,explanation').eq('topic_slug', slug).order('id').limit(1000);
+              if (result.error) throw result.error;
+              selected = { slug, title: meta.title, description: 'Material de preparació ISPC · Accés privat', icon: '🔒', accent: '', questions: result.data as TestQuestion[] };
+            }
           }
         }
         let members: Access[] = [];
         if (role.data && !slug) {
           const result = await supabase.from('ispc_access').select('user_id,email,active').order('email');
-          if (result.error) throw result.error;
-          members = result.data;
+          if (!result.error) members = result.data;
         }
         if (active) {
-          setTopics(catalog.data); setTopic(selected); setAdmin(!!role.data); setAccess(members);
+          setTopics(catalog.data); setTopic(selected); setDocument(recull); setAdmin(!!role.data); setAccess(members);
           setLoadedFor(identity); setState('ready');
         }
       } catch { if (active) { setTopic(undefined); setState('error'); } }
@@ -72,7 +86,7 @@ export default function Ispc() {
     const focus = () => { void check(); };
     window.addEventListener('focus', focus);
     return () => { active = false; window.clearInterval(timer); window.removeEventListener('focus', focus); };
-  }, [user?.id, slug, reload]);
+  }, [user?.id, slug, reload, showRecull]);
 
   async function changeAccess(target: string, enabled: boolean) {
     if (!supabase || busy) return;
@@ -85,23 +99,35 @@ export default function Ispc() {
 
   if (state === 'ready' && loadedFor === identity && slug && topic?.questions.length) return <TestSession key={identity} privateTopic={topic} />;
   return <div className="mx-auto max-w-5xl px-4 py-6" style={{ color: 'var(--v-ink)' }}>
-    <Link to={slug ? '/ispc' : '/policia-local'} className="underline">← {slug ? 'Temes ISPC' : 'Tests'}</Link>
-    <h1 className="text-3xl font-bold mt-5">ISPC · Exàmens per temes</h1>
-    <p className="mt-2 mb-6" style={{ color: 'var(--v-muted)' }}>Espai privat per a usuaris autoritzats.</p>
+    <Link to={slug ? `/ispc?modul=${slug.split('-')[1]}` : selectedModule ? '/ispc' : '/policia-local'} className="underline">← {slug ? 'Assignatures del mòdul' : selectedModule ? 'Tots els mòduls' : 'Tests'}</Link>
+    <h1 className="text-3xl font-bold mt-5">{showRecull ? 'Recull complet' : selectedModule ? `Mòdul ${selectedModule.id}` : 'ISPC'}</h1>
+    <p className="mt-2 mb-6" style={{ color: 'var(--v-muted)' }}>{selectedModule?.title ?? 'Curs de formació bàsica per a policies · Mòduls 1–7'}</p>
     {(state === 'loading' || (state === 'ready' && loadedFor !== identity)) && <p role="status">Comprovant l'accés…</p>}
     {state === 'denied' && <p>El teu compte no té autorització per accedir al material ISPC. Demana l'accés a l'administrador d'InfoPol.</p>}
     {state === 'error' && <div role="alert"><p>No s'ha pogut comprovar l'accés. Cal connexió per consultar aquest material.</p><button className="underline mt-3" onClick={() => setReload(n => n + 1)}>Torna-ho a provar</button></div>}
     {state === 'ready' && loadedFor === identity && <>
-      {slug ? <p>Aquest tema encara no té preguntes disponibles. <Link to="/ispc" className="underline">Torna als temes</Link></p> : <>
-        <p className="mb-6 text-sm">Tests de preparació basats en el material aportat. Les correccions indiquen la font original; no són exàmens oficials nous ni una garantia de normativa actualitzada.</p>
-        {[...new Set(topics.map(t => t.module))].map(module => <section key={module} className="mb-7">
-          <h2 className="text-xl font-bold mb-3">{module}</h2>
-          <div className="grid gap-3 sm:grid-cols-2">{topics.filter(t => t.module === module).map(t => <div key={t.slug} className="rounded-2xl p-5" style={{ background: 'var(--v-surface)' }}>
+      {showRecull ? document ? <>
+        <h2 className="text-xl font-bold mb-3">{topics.find(t => t.slug === slug)?.title}</h2>
+        <p className="mb-4">Totes les preguntes originals de l’assignatura. Els enunciats pendents de contrast i els annexos es poden consultar sense puntuació.</p>
+        <input aria-label="Cerca preguntes" placeholder="Cerca per paraula o concepte" value={query} onChange={e => setQuery(e.target.value)} className="w-full rounded-xl border p-3 mb-4" style={{ background: 'var(--v-surface)' }} />
+        <p className="mb-4">{document.questions.length} preguntes originals</p>
+        {document.questions.filter(q => `${q.text} ${q.ops.map(o => o[1]).join(' ')}`.toLocaleLowerCase('ca').includes(query.trim().toLocaleLowerCase('ca'))).map((q, i) => <article key={`${q.font}-${q.num}-${i}`} className="rounded-2xl p-5 mb-3" style={{ background: 'var(--v-surface)' }}>
+          <p className="text-sm mb-2">{document.sources.find(s => s.id === q.font)?.name ?? 'Recull'} · núm. {q.num}{q.pag ? ` · pàg. ${q.pag}` : ''}</p>
+          <h3 className="font-bold mb-3">{q.text}</h3>
+          {q.ops.map(([letter, text], j) => <p key={j} className="my-2">{letter}) {text}</p>)}
+          {q.nota && <p className="text-sm mt-3">{q.nota}</p>}
+        </article>)}
+        <details className="rounded-2xl p-5 mt-5" style={{ background: 'var(--v-surface)' }}><summary className="cursor-pointer font-bold">Annexos de preguntes i respostes</summary><p className="whitespace-pre-wrap mt-4">{document.annex}</p></details>
+      </> : <p>Aquest tema encara no té recull disponible.</p> : slug ? <p>Aquest tema encara no té preguntes disponibles. <Link to="/ispc" className="underline">Torna als temes</Link></p> : <>
+        {!selectedModule ? <div className="grid gap-3 sm:grid-cols-2">{ISPC_MODULES.map(m => <button key={m.id} onClick={() => setParams({ modul: String(m.id) })} className="rounded-2xl p-5 text-left" style={{ background: 'var(--v-surface)' }}><strong>Mòdul {m.id}</strong><p>{m.title}</p><p className="text-sm mt-2">{topicsForModule(topics, m.id).length || 'Properament'} {topicsForModule(topics, m.id).length ? 'assignatures →' : ''}</p></button>)}</div> : <section className="mb-7">
+          {topicsForModule(topics, selectedModule.id).length === 0 && <p>Anirem afegint les assignatures d’aquest mòdul.</p>}
+          <div className="grid gap-3 sm:grid-cols-2">{topicsForModule(topics, selectedModule.id).map(t => <div key={t.slug} className="rounded-2xl p-5" style={{ background: 'var(--v-surface)' }}>
             <h3 className="font-bold">{t.title}</h3>
-            <p className="text-sm my-2">{t.question_count ? `${t.question_count} preguntes` : 'Preguntes en preparació'} · {t.source_count} documents</p>
+            <p className="text-sm my-2">{t.question_count} preguntes amb correcció</p>
             {t.question_count > 0 && <Link className="underline font-semibold" style={{ color: 'var(--v-terra-ink)' }} to={`/ispc/${t.slug}`}>Fes un test →</Link>}
+            {/^ispc-1-[1-6]$/.test(t.slug) && <Link className="block underline mt-3" to={`/ispc/${t.slug}?vista=recull`}>Recull complet · Preguntes i annexos →</Link>}
           </div>)}</div>
-        </section>)}
+        </section>}
         {admin && <section className="rounded-2xl p-5 mt-8" style={{ background: 'var(--v-surface)' }}>
           <h2 className="text-xl font-bold">Gestiona els accessos</h2>
           <p className="text-sm my-2">L'usuari ha de tenir un compte d'InfoPol amb el correu verificat.</p>
