@@ -16,6 +16,7 @@ import { getMossosByAmbit, getMunicipiGroups, getTopicsByCategory } from '../../
 import type { TestTopic } from '../../data/tests/types';
 import { useFailuresCounts } from '../../lib/failures';
 import { I, Mono, SegV, V, type NomIc } from '../../lib/v3';
+import { useIspcAccess } from '../../lib/useIspcAccess';
 
 export type Cos = 'pl' | 'mossos';
 
@@ -104,6 +105,7 @@ function categories(cos: Cos): Categoria[] {
 }
 
 export default function ZonaTest({ cos: cosProp }: { cos?: Cos }) {
+  const ispc = useIspcAccess();
   const nav = useNavigate();
   const params = useParams();
   const cos: Cos = cosProp ?? (params.cos === 'mossos' ? 'mossos' : 'pl');
@@ -149,7 +151,7 @@ export default function ZonaTest({ cos: cosProp }: { cos?: Cos }) {
           opcions={[
             { id: 'pl', label: 'Policia Local' },
             { id: 'mossos', label: 'Mossos' },
-            { id: 'ispc', label: 'ISPC' },
+            ...(ispc ? [{ id: 'ispc', label: 'ISPC' }] : []),
           ]}
           valor={cos}
           onTria={(c) => nav(c === 'ispc' ? '/ispc' : c === 'mossos' ? '/mossos' : '/policia-local')}
@@ -246,10 +248,10 @@ export default function ZonaTest({ cos: cosProp }: { cos?: Cos }) {
         ))}
       </div>
 
-      <button type="button" onClick={() => nav('/ispc')} className="v3-sura" style={{ width: '100%', textAlign: 'left', marginTop: 16, padding: 20, borderRadius: 22, background: V.surface, color: V.ink }}>
+      {ispc && <button type="button" onClick={() => nav('/ispc')} className="v3-sura" style={{ width: '100%', textAlign: 'left', marginTop: 16, padding: 20, borderRadius: 22, background: V.surface, color: V.ink }}>
         <strong>ISPC · Exàmens per temes</strong><br />
         <span style={{ color: V.muted, fontSize: 13 }}>Accés privat per a usuaris autoritzats →</span>
-      </button>
+      </button>}
 
       {/* Errors anteriors: només si en tens. Un botó que no porta enlloc
           fa dubtar de si has fet alguna cosa malament. */}

@@ -25,3 +25,29 @@ for (let i = 0; i < 20; i++) {
   assert.equal(preparada.options[preparada.correctIndex], 'C');
 }
 console.log('ISPC: mòduls, opcions originals i correcció verificats.');
+
+// Executa les funcions reals de navegació sense muntar tot el marc de l’aplicació.
+async function fragments(path, names) {
+  const source = await readFile(new URL(path, import.meta.url), 'utf8');
+  const tree = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  return tree.statements.filter(node =>
+    (ts.isFunctionDeclaration(node) && names.includes(node.name?.text)) ||
+    (ts.isVariableStatement(node) && node.declarationList.declarations.some(d => names.includes(d.name.getText(tree))))
+  ).map(node => node.getText(tree)).join('\n');
+}
+const navigationSource = [
+  'const TEMES_PL = 1; const ESCENARIS_PENAL = 1;',
+  await fragments('../src/lib/mode.ts', ['mostra']),
+  await fragments('../src/components/AppShell.tsx', ['SEC_INICI', 'NAV', 'navPer', 'seccioActiva']),
+  'export { navPer };',
+].join('\n');
+const navigationJs = ts.transpileModule(navigationSource, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText;
+const { navPer, seccioActiva } = await import(`data:text/javascript;base64,${Buffer.from(navigationJs).toString('base64')}`);
+for (const mode of ['opositor', 'actiu']) {
+  assert.equal(navPer(mode, true).filter(s => s.to === '/ispc').length, 1, `Accés autoritzat en mode ${mode}`);
+  assert.equal(navPer(mode, false).filter(s => s.to === '/ispc').length, 0, `Sense accés en mode ${mode}`);
+}
+assert.equal(seccioActiva('/ispc'), 'ispc');
+assert.equal(seccioActiva('/ispc/ispc-2-1'), 'ispc');
+assert.equal(seccioActiva('/mossos'), 'academia');
+console.log('ISPC: menú autoritzat verificat als modes Campus i Operativa.');

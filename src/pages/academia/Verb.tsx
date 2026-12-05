@@ -12,6 +12,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import Capcalera from '../../components/Capcalera';
 import { useAuth } from '../../lib/auth';
+import { useIspcAccess } from '../../lib/useIspcAccess';
 import { useCos, metaCos } from '../../lib/cos';
 import { esBloquejat, plaDelPerfil } from '../../lib/pla';
 import { verbs, type Entrada } from '../../lib/verbs';
@@ -74,6 +75,7 @@ function Targeta({ e, gran, bloquejat, onClick }: {
 }
 
 export default function Verb() {
+  const ispc = useIspcAccess();
   const { verb } = useParams<{ verb: string }>();
   const nav = useNavigate();
   const { profile } = useAuth();
@@ -104,6 +106,7 @@ export default function Verb() {
           onClick={() => nav(principal.modul && esBloquejat(principal.modul, pla) ? '/perfil' : principal.to)}
         />
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 12 }}>
+        {ispc && <Targeta e={{ titol: 'ISPC', sub: 'Curs de formació bàsica · Tests, reculls i annexos', icona: 'cap', to: '/ispc' }} gran={false} bloquejat={false} onClick={() => nav('/ispc')} />}
         {resta.map((e) => {
           const tancat = !!e.modul && esBloquejat(e.modul, pla);
           return (

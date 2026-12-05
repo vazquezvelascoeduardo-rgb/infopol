@@ -19,6 +19,7 @@ import Enrere from './Enrere';
 import TriaPerfilUs from './TriaPerfilUs';
 import { amunt } from '../lib/amunt';
 import { useAuth } from '../lib/auth';
+import { useIspcAccess } from '../lib/useIspcAccess';
 import { TEMES } from '../content/temari-pl';
 import { getUserProgress, type PerfilUs, type UserProgress } from '../lib/db';
 import { PENAL_ALL_ENTRIES } from '../lib/operativa-penal';
@@ -32,7 +33,7 @@ const AMPLE_SIDEBAR = 246;
  * Les pantalles de primer nivell: hi arribes des de la barra lateral o de
  * la pastilla del mòbil, així que no hi ha "enrere" que valgui.
  */
-const ARRELS = new Set(['/app', '/academia', '/operativa', '/perfil', '/chat']);
+const ARRELS = new Set(['/app', '/academia', '/operativa', '/perfil', '/chat', '/ispc']);
 
 /**
  * Pantalles que ja porten la seva pròpia sortida i que, a més, tenen una
@@ -77,8 +78,9 @@ const NAV: Seccio[] = [
  * actiu no li surt Acadèmia. Cap ruta es tanca: només deixa de
  * proposar-se el que ara no fa servir. Inici i Perfil hi són sempre.
  */
-function navPer(mode: Mode): Seccio[] {
-  return NAV.filter((s) => {
+function navPer(mode: Mode, ispc = false): Seccio[] {
+  const entries = ispc ? [...NAV.slice(0, -1), { id: 'ispc', label: 'ISPC', icona: 'cap' as NomIc, to: '/ispc' }, NAV[NAV.length - 1]] : NAV;
+  return entries.filter((s) => {
     if (s.id === 'academia') return mostra.academia(mode);
     if (s.id === 'operativa') return mostra.operativa(mode);
     return true;
@@ -95,6 +97,7 @@ function navPer(mode: Mode): Seccio[] {
  * Es fa per prefix i de més llarg a més curt: la primera que casa mana.
  */
 const ON_ETS: { prefix: string; nom: string }[] = [
+  { prefix: '/ispc', nom: 'ISPC · Formació bàsica' },
   { prefix: '/estudi/tema', nom: 'Tema' },
   { prefix: '/estudi', nom: 'Estudia per tema' },
   { prefix: '/repas', nom: 'Repàs intel·ligent' },
@@ -141,6 +144,7 @@ export function onEts(pathname: string): string | null {
 /** Quina secció de la barra s'ha de marcar segons la ruta actual. */
 export function seccioActiva(pathname: string): string {
   const p = pathname;
+  if (p === '/ispc' || p.startsWith('/ispc/')) return 'ispc';
   if (p.startsWith('/academia') || p.startsWith('/policia-local') || p.startsWith('/mossos')
     || p.startsWith('/cultura-general') || p.startsWith('/actualitat') || p.startsWith('/retos')
     || p.startsWith('/estudi') || p.startsWith('/repas') || p.startsWith('/diagnostic')) return 'academia';
@@ -260,7 +264,7 @@ function BotoNav({
 
 /** Barra lateral de tinta. És la mateixa a l'escriptori i dins del calaix. */
 function Lateral({
-  activa, lloc, onNavega, progres, nom, inicial, tema, onTema, mode, onMode,
+  activa, lloc, onNavega, progres, nom, inicial, tema, onTema, mode, onMode, ispc,
 }: {
   activa: string;
   /** On ets dins de la secció activa. */
@@ -273,6 +277,7 @@ function Lateral({
   onTema: () => void;
   mode: Mode;
   onMode: (m: Mode) => void;
+  ispc: boolean;
 }) {
   // Els set dies de la ratxa: només s'encenen els que realment té.
   const dies = useMemo(() => {
@@ -344,7 +349,7 @@ function Lateral({
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        {navPer(mode).map((s) => (
+        {navPer(mode, ispc).map((s) => (
           <BotoNav
             key={s.id}
             s={s}
@@ -450,6 +455,7 @@ function ContentFallback() {
 }
 
 export default function AppShell() {
+  const ispc = useIspcAccess();
   const nav = useNavigate();
   const { pathname, search } = useLocation();
   const { user, profile } = useAuth();
@@ -530,6 +536,7 @@ export default function AppShell() {
       onTema={canviaTema}
       mode={mode}
       onMode={setMode}
+      ispc={ispc}
     />
   );
 
@@ -632,7 +639,7 @@ export default function AppShell() {
             per això es parteixen pel mig en comptes d'anar a índexs fixos:
             segons el mode n'hi ha tres o quatre. */}
         {(() => {
-          const seccions = navPer(mode);
+          const seccions = navPer(mode, ispc);
           const tall = Math.ceil(seccions.length / 2);
           const pestanya = (s: Seccio) => (
             <PestanyaMobil key={s.id} s={s} on={activa === s.id} onClick={() => anar(s.to)} />

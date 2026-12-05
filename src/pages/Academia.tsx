@@ -19,6 +19,7 @@ import type { ModulPro } from '../lib/pla';
 import { CadenatPro, I, Mono, RV, SegV, TitolV, V, type NomIc } from '../lib/v3';
 import { COSSOS, metaCos, useCos } from '../lib/cos';
 import { verbs } from '../lib/verbs';
+import { useIspcAccess } from '../lib/useIspcAccess';
 
 type Mode = {
   titol: string;
@@ -84,6 +85,7 @@ function TargetaMode({ m, bloquejat, onClick }: { m: Mode; bloquejat: boolean; o
 }
 
 export default function Academia() {
+  const ispc = useIspcAccess();
   const nav = useNavigate();
   const [cos, setCos] = useCos();
   const stats = useGlobalStats();
@@ -128,8 +130,10 @@ export default function Academia() {
         display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', marginBottom: 22,
       }}>
         <TitolV fort="Acadèmia" post="de preparació" />
-        <SegV opcions={COSSOS.map((c) => ({ id: c.id, label: c.label }))} valor={cos} onTria={setCos} />
+        <SegV opcions={[...COSSOS.map((c) => ({ id: c.id, label: c.label })), ...(ispc ? [{ id: 'ispc' as const, label: 'ISPC' }] : [])]} valor={cos} onTria={c => c === 'ispc' ? nav('/ispc') : setCos(c)} />
       </div>
+
+      {ispc && <button type="button" onClick={() => nav('/ispc')} className="v3-sura" style={{ width: '100%', textAlign: 'left', padding: 20, marginBottom: 20, borderRadius: 22, background: V.surface, color: V.ink, border: `1px solid ${V.hair}` }}><strong>ISPC · Curs de formació bàsica</strong><p style={{ color: V.muted, marginTop: 6 }}>Mòduls 1–7 · Tests, reculls i annexos →</p></button>}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
           <div style={{
