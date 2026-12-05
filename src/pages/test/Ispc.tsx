@@ -4,7 +4,10 @@ import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import type { TestTopic, TestQuestion } from '../../data/tests/types';
 import TestSession from './TestSession';
-import { ISPC_MODULES, topicsForModule } from '../../lib/ispcCatalog';
+import { ISPC_MODULES } from '../../lib/ispcCatalog';
+import Capcalera from '../../components/Capcalera';
+import { I, V } from '../../lib/v3';
+import IspcCatalogView from './IspcCatalogView';
 
 type Recull = { questions: { font: number; num: number; pag: number | null; text: string; ops: [string, string][]; nota: string }[]; sources: { id: number; name: string }[]; annex: string };
 
@@ -98,46 +101,42 @@ export default function Ispc() {
   }
 
   if (state === 'ready' && loadedFor === identity && slug && topic?.questions.length) return <TestSession key={identity} privateTopic={topic} />;
-  return <div className="mx-auto max-w-5xl px-4 py-6" style={{ color: 'var(--v-ink)' }}>
-    <Link to={slug ? `/ispc?modul=${slug.split('-')[1]}` : selectedModule ? '/ispc' : '/policia-local'} className="underline">← {slug ? 'Assignatures del mòdul' : selectedModule ? 'Tots els mòduls' : 'Tests'}</Link>
-    <h1 className="text-3xl font-bold mt-5">{showRecull ? 'Recull complet' : selectedModule ? `Mòdul ${selectedModule.id}` : 'ISPC'}</h1>
-    <p className="mt-2 mb-6" style={{ color: 'var(--v-muted)' }}>{selectedModule?.title ?? 'Curs de formació bàsica per a policies · Mòduls 1–7'}</p>
-    {(state === 'loading' || (state === 'ready' && loadedFor !== identity)) && <p role="status">Comprovant l'accés…</p>}
-    {state === 'denied' && <p>El teu compte no té autorització per accedir al material ISPC. Demana l'accés a l'administrador d'InfoPol.</p>}
-    {state === 'error' && <div role="alert"><p>No s'ha pogut comprovar l'accés. Cal connexió per consultar aquest material.</p><button className="underline mt-3" onClick={() => setReload(n => n + 1)}>Torna-ho a provar</button></div>}
+  const filtered = (document?.questions ?? []).filter(q => `${q.text} ${q.ops.map(o => o[1]).join(' ')}`.toLocaleLowerCase('ca').includes(query.trim().toLocaleLowerCase('ca')));
+  return <div className="v3-page v3-anim ispc-page">
+    {(slug || selectedModule) && <Link to={slug ? `/ispc?modul=${slug.split('-')[1]}` : '/ispc'} className="ispc-back"><I n="arrow" size={15} />{slug ? 'Assignatures del mòdul' : 'Tots els mòduls'}</Link>}
+    <Capcalera
+      kicker={showRecull ? 'ISPC · Material d’estudi' : selectedModule ? 'ISPC · Assignatures' : 'FORMACIÓ BÀSICA'}
+      titol={showRecull ? 'Recull complet' : selectedModule ? `Mòdul ${selectedModule.id}` : 'ISPC'}
+      lead={showRecull ? topics.find(t => t.slug === slug)?.title : selectedModule?.title ?? 'Tria el teu mòdul i continua preparant el curs de formació bàsica per a policies.'}
+    />
+    {(state === 'loading' || (state === 'ready' && loadedFor !== identity)) && <div className="ispc-card ispc-notice" role="status"><span className="ispc-icon"><I n="clock" color={V.terraInk} /></span><p>Carregant el teu espai ISPC…</p></div>}
+    {state === 'denied' && <div className="ispc-card ispc-notice"><span className="ispc-icon"><I n="lock" color={V.terraInk} /></span><p>El teu compte no té autorització per accedir al material ISPC. Demana l’accés a l’administrador d’InfoPol.</p></div>}
+    {state === 'error' && <div className="ispc-card" role="alert"><h2 className="ispc-card-title">No hem pogut carregar el contingut</h2><p className="ispc-card-meta" style={{ margin: '10px 0 18px' }}>Comprova la connexió i torna-ho a provar.</p><button className="ispc-button ispc-secondary" onClick={() => setReload(n => n + 1)}>Torna-ho a provar</button></div>}
     {state === 'ready' && loadedFor === identity && <>
       {showRecull ? document ? <>
-        <h2 className="text-xl font-bold mb-3">{topics.find(t => t.slug === slug)?.title}</h2>
-        <p className="mb-4">Totes les preguntes originals de l’assignatura. Els enunciats pendents de contrast i els annexos es poden consultar sense puntuació.</p>
-        <input aria-label="Cerca preguntes" placeholder="Cerca per paraula o concepte" value={query} onChange={e => setQuery(e.target.value)} className="w-full rounded-xl border p-3 mb-4" style={{ background: 'var(--v-surface)' }} />
-        <p className="mb-4">{document.questions.length} preguntes originals</p>
-        {document.questions.filter(q => `${q.text} ${q.ops.map(o => o[1]).join(' ')}`.toLocaleLowerCase('ca').includes(query.trim().toLocaleLowerCase('ca'))).map((q, i) => <article key={`${q.font}-${q.num}-${i}`} className="rounded-2xl p-5 mb-3" style={{ background: 'var(--v-surface)' }}>
-          <p className="text-sm mb-2">{document.sources.find(s => s.id === q.font)?.name ?? 'Recull'} · núm. {q.num}{q.pag ? ` · pàg. ${q.pag}` : ''}</p>
-          <h3 className="font-bold mb-3">{q.text}</h3>
-          {q.ops.map(([letter, text], j) => <p key={j} className="my-2">{letter}) {text}</p>)}
-          {q.nota && <p className="text-sm mt-3">{q.nota}</p>}
+        <p className="ispc-card-meta">Preguntes originals i annexos de l’assignatura. El material pendent de contrast es consulta sense puntuació.</p>
+        <label className="ispc-search"><I n="search" size={19} color={V.muted} /><input className="ispc-input" aria-label="Cerca preguntes" placeholder="Cerca per paraula o concepte" value={query} onChange={e => setQuery(e.target.value)} /></label>
+        <p className="ispc-card-meta" aria-live="polite">{filtered.length} de {document.questions.length} preguntes</p>
+        {filtered.length === 0 && <p className="ispc-card ispc-card-meta" style={{ marginTop: 16 }}>No hem trobat cap pregunta. Prova una altra paraula.</p>}
+        {filtered.map((q, i) => <article key={`${q.font}-${q.num}-${i}`} className="ispc-card ispc-question">
+          <p className="ispc-card-meta">{document.sources.find(s => s.id === q.font)?.name ?? 'Recull'} · núm. {q.num}{q.pag ? ` · pàg. ${q.pag}` : ''}</p>
+          <h2 className="ispc-card-title">{q.text}</h2>
+          {q.ops.map(([letter, text], j) => <p key={j} className="ispc-option"><span>{letter.toUpperCase()}</span><span>{text}</span></p>)}
+          {q.nota && <p className="ispc-card-meta ispc-note">{q.nota}</p>}
         </article>)}
-        <details className="rounded-2xl p-5 mt-5" style={{ background: 'var(--v-surface)' }}><summary className="cursor-pointer font-bold">Annexos de preguntes i respostes</summary><p className="whitespace-pre-wrap mt-4">{document.annex}</p></details>
-      </> : <p>Aquest tema encara no té recull disponible.</p> : slug ? <p>Aquest tema encara no té preguntes disponibles. <Link to="/ispc" className="underline">Torna als temes</Link></p> : <>
-        {!selectedModule ? <div className="grid gap-3 sm:grid-cols-2">{ISPC_MODULES.map(m => <button key={m.id} onClick={() => setParams({ modul: String(m.id) })} className="rounded-2xl p-5 text-left" style={{ background: 'var(--v-surface)' }}><strong>Mòdul {m.id}</strong><p>{m.title}</p><p className="text-sm mt-2">{topicsForModule(topics, m.id).length || 'Properament'} {topicsForModule(topics, m.id).length ? 'assignatures →' : ''}</p></button>)}</div> : <section className="mb-7">
-          {topicsForModule(topics, selectedModule.id).length === 0 && <p>Anirem afegint les assignatures d’aquest mòdul.</p>}
-          <div className="grid gap-3 sm:grid-cols-2">{topicsForModule(topics, selectedModule.id).map(t => <div key={t.slug} className="rounded-2xl p-5" style={{ background: 'var(--v-surface)' }}>
-            <h3 className="font-bold">{t.title}</h3>
-            <p className="text-sm my-2">{t.question_count} preguntes amb correcció</p>
-            {t.question_count > 0 && <Link className="underline font-semibold" style={{ color: 'var(--v-terra-ink)' }} to={`/ispc/${t.slug}`}>Fes un test →</Link>}
-            {/^ispc-1-[1-6]$/.test(t.slug) && <Link className="block underline mt-3" to={`/ispc/${t.slug}?vista=recull`}>Recull complet · Preguntes i annexos →</Link>}
-          </div>)}</div>
-        </section>}
-        {admin && <section className="rounded-2xl p-5 mt-8" style={{ background: 'var(--v-surface)' }}>
-          <h2 className="text-xl font-bold">Gestiona els accessos</h2>
-          <p className="text-sm my-2">L'usuari ha de tenir un compte d'InfoPol amb el correu verificat.</p>
-          <form onSubmit={e => { e.preventDefault(); void changeAccess(email, true); }} className="flex flex-wrap gap-3 my-4">
-            <label className="flex-1">Correu electrònic<input type="email" required value={email} onChange={e => setEmail(e.target.value)} className="block border rounded-lg p-3 w-full" style={{ background: 'var(--v-paper)' }} /></label>
-            <button disabled={busy} className="underline font-bold" type="submit">Autoritza</button>
+        <details className="ispc-card ispc-details"><summary>Annexos de preguntes i respostes</summary><p className="ispc-annex">{document.annex}</p></details>
+      </> : <p className="ispc-card ispc-card-meta">Aquest tema encara no té recull disponible.</p> : slug ? <div className="ispc-card"><p className="ispc-card-meta">Aquest tema encara no té preguntes disponibles.</p><Link to="/ispc" className="ispc-button ispc-secondary" style={{ marginTop: 16 }}>Torna als mòduls</Link></div> : <>
+        <IspcCatalogView topics={topics} moduleId={selectedModule?.id} onModule={id => setParams({ modul: String(id) })} />
+        {admin && <details className="ispc-card ispc-details">
+          <summary>Gestiona els accessos</summary>
+          <p className="ispc-card-meta" style={{ marginTop: 12 }}>L’usuari ha de tenir un compte d’InfoPol amb el correu verificat.</p>
+          <form onSubmit={e => { e.preventDefault(); void changeAccess(email, true); }} className="ispc-admin-form">
+            <label>Correu electrònic<input className="ispc-input" type="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
+            <button disabled={busy} className="ispc-button ispc-primary" type="submit">Autoritza</button>
           </form>
-          <p role="status">{message}</p>
-          {access.map(a => <div key={a.user_id} className="flex flex-wrap gap-3 justify-between py-3 border-b"><span>{a.email} · {a.active ? 'Actiu' : 'Desactivat'}</span>{a.user_id !== user?.id && <button disabled={busy} className="underline" onClick={() => void changeAccess(a.email, !a.active)}>{a.active ? 'Desactiva' : 'Autoritza'}</button>}</div>)}
-        </section>}
+          <p role="status" className="ispc-card-meta">{message}</p>
+          {access.map(a => <div key={a.user_id} className="ispc-member"><span>{a.email}<span className="ispc-card-meta"> · {a.active ? 'Actiu' : 'Desactivat'}</span></span>{a.user_id !== user?.id && <button disabled={busy} className="ispc-button ispc-secondary" onClick={() => void changeAccess(a.email, !a.active)}>{a.active ? 'Desactiva' : 'Autoritza'}</button>}</div>)}
+        </details>}
       </>}
     </>}
   </div>;
