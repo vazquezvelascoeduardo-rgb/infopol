@@ -9,3 +9,13 @@ Les persones autoritzades també tenen una entrada directa `ISPC` al menú princ
 Les opcions ISPC mantenen l’ordre original, també amb dues o tres alternatives. Les preguntes es barregen i les correccions mostren l’explicació, com a l’app. Les consultes administratives no bloquegen la càrrega del banc d’estudi.
 
 Validació: `node scripts/test-ispc.mjs` i `npm run build`. Comprovació del servidor amb rol autenticat autoritzat: 26 assignatures, 6 reculls i 65 preguntes a la UF 2.1 el 5 de desembre de 2026.
+
+## Revisió del banc del 5 de desembre de 2026
+
+- UF 1.1: 60 preguntes originals afegides, 10 per tema, contrastades amb el temari 2026-2027. Total: 113 entrades. El recull incorpora la mateixa ampliació amb solucions.
+- UF 2.1: revisades les 60 preguntes dels tres tests dels temes 2 i 3, amb distractors de conceptes propers, casos contextualitzats i explicacions dels matisos. Es conserven els identificadors i les 5 preguntes inicials: total 65. Cinc respostes correctes de cada lletra per test.
+- Material de pràctica no oficial. Dificultat estimada editorialment, encara sense mesura d'encerts d'alumnes.
+- Les dades i les entrades editorials no es publiquen en aquest repositori públic. Els scripts de preparació són a `scripts/ispc/`; requereixen els fitxers locals de treball i els temaris. Les còpies de les versions i els PDF són a les carpetes locals de Codex `Ampliacio_UF11` i `Tests_UF21_Temes_2_3`.
+- Incidència prèvia pendent: la UF 1.1 conté qüestionaris administratius específics de les fonts 8-14, incloent duplicats. Aquesta ampliació no els elimina ni els reclassifica.
+
+Les modificacions del banc són immediates en tornar a carregar les dades o iniciar un test nou. No requereixen una actualització binària ni una publicació OTA de l'app.
