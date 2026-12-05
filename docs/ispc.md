@@ -19,3 +19,5 @@ Validació: `node scripts/test-ispc.mjs` i `npm run build`. Comprovació del ser
 - Incidència prèvia pendent: la UF 1.1 conté qüestionaris administratius específics de les fonts 8-14, incloent duplicats. Aquesta ampliació no els elimina ni els reclassifica.
 
 Les modificacions del banc són immediates en tornar a carregar les dades o iniciar un test nou. No requereixen una actualització binària ni una publicació OTA de l'app.
+
+Ampliació posterior de la UF 2.1: 30 preguntes addicionals (15 del tema 2 i 15 del tema 3), amb quatre alternatives, justificació i referència al temari 2026-2027. El banc passa a 95 preguntes: 90 dels temes 2 i 3 més les 5 inicials. Preparació amb `scripts/ispc/prepara_uf21_ampliacio30.py`; entrades editorials privades excloses de Git. Validació: 30 coincidències exactes entre el fitxer revisat i el servidor, absència de duplicats de text i lectura autoritzada de les 95 preguntes.
