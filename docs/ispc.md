@@ -20,4 +20,12 @@ Validació: `node scripts/test-ispc.mjs` i `npm run build`. Comprovació del ser
 
 Les modificacions del banc són immediates en tornar a carregar les dades o iniciar un test nou. No requereixen una actualització binària ni una publicació OTA de l'app.
 
+## UF 2.6 · Mediació · 7 de desembre de 2026
+
+60 preguntes originals afegides al banc compartit: 12 per cadascun dels cinc temes del dossier 2026-2027. Tres tests locals de 20, amb quatre preguntes de cada tema i cinc respostes correctes de cada lletra per test. Es conserven les cinc entrades inicials: total 65. Casos i distractors de conceptes propers, explicació i pàgina del temari a cada pregunta. Dificultat editorial, no calibrada amb dades d'alumnes.
+
+Referents locals de format: exàmens etiquetats 37a promoció i CFBP20/21, i qüestionaris de mediació d'ISPC-IOPOS.zip. No es dona per acreditada l'oficialitat dels fitxers. Les respostes antigues inconsistents amb el temari actual no s'han reproduït. Contrast de la pregunta normativa amb els articles 38 i 53 de la LO 2/1986 al BOE.
+
+Preparació: `scripts/ispc/prepara_uf26.py`, entrada editorial privada `uf26_avancat.txt` exclosa de Git. Còpia prèvia, JSON, revisió i dos PDF locals a `Codex/Tests_UF26_Mediacio`. Validació: 60 coincidències exactes amb el servidor, cinc entrades anteriors intactes, lectura autoritzada de 65 preguntes, quatre opcions úniques per pregunta, distribució equilibrada de claus i comprovació del text i dels marges dels PDF. Les preguntes s'incorporen al banc de la UF; els tres tests fixos de 20 s'ofereixen als PDF.
+
 Ampliació posterior de la UF 2.1: 30 preguntes addicionals (15 del tema 2 i 15 del tema 3), amb quatre alternatives, justificació i referència al temari 2026-2027. El banc passa a 95 preguntes: 90 dels temes 2 i 3 més les 5 inicials. Preparació amb `scripts/ispc/prepara_uf21_ampliacio30.py`; entrades editorials privades excloses de Git. Validació: 30 coincidències exactes entre el fitxer revisat i el servidor, absència de duplicats de text i lectura autoritzada de les 95 preguntes.
