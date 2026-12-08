@@ -36,11 +36,57 @@
 .ispc-member { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--v-hair); font-size: 13px; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ispc-card { padding: 18px; } .ispc-module { min-height: 185px; } }
 
-.ispc-study { max-width: 760px; }
-.ispc-study-topic { margin-top: 14px; }
-.ispc-study-topic > summary { font-size: 16px; line-height: 1.5; }
-.ispc-study-label { color: var(--v-terra-ink); margin-inline-end: 6px; white-space: nowrap; }
-.ispc-study-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--v-hair); overflow-wrap: anywhere; }
-.ispc-study-section h2 { font-size: 16px; line-height: 1.4; margin: 0 0 10px; }
-.ispc-study-section p { font-size: 15px; line-height: 1.7; white-space: pre-line; margin: 0 0 10px; }
-.ispc-study-section p:last-child { margin-bottom: 0; }
+
+/* Lector de la UF 1.6, amb el mateix llenguatge visual d'EstudiTema. */
+.ispc-reading { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(230px, 270px) minmax(0, 1fr); align-items: start; }
+.ispc-reading-index { position: sticky; top: 0; height: 100dvh; overflow-y: auto; padding: 24px 18px; border-right: 1px solid var(--v-hair); background: var(--v-surface); }
+.ispc-reading-index .ispc-back { margin-bottom: 16px; }
+.ispc-reading-kicker { color: var(--v-muted); font: 700 10px/1.35 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 1.3px; margin: 0 0 6px; }
+.ispc-reading-index-title { font-weight: 800; font-size: 19px; letter-spacing: -.5px; margin: 0 0 14px; }
+.ispc-reading-topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(59px, 1fr)); gap: 5px; }
+.ispc-reading-topics button, .ispc-reading-sections button { font: inherit; cursor: pointer; border: 0; }
+.ispc-reading-topics button { padding: 8px 4px; background: var(--v-surface2); border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--v-muted); }
+.ispc-reading-topics button[aria-current="true"], .ispc-reading-sections button[aria-current="true"] { color: var(--v-terra-ink); background: var(--v-terra-soft); font-weight: 800; }
+.ispc-reading-index-topic { font-size: 14px; line-height: 1.4; font-weight: 800; margin: 20px 0 12px; }
+.ispc-reading-sections { display: grid; gap: 3px; }
+.ispc-reading-sections button { text-align: left; width: 100%; padding: 10px 11px; display: flex; align-items: center; gap: 10px; border-radius: 10px; background: transparent; color: var(--v-ink); font-size: 13px; font-weight: 600; line-height: 1.35; }
+.ispc-reading-sections button:hover:not([aria-current="true"]) { background: var(--v-surface2); }
+.ispc-reading-number { display: grid; place-items: center; border-radius: 50%; width: 22px; height: 22px; flex: 0 0 22px; color: var(--v-muted); background: var(--v-surface2); font: 700 10px 'JetBrains Mono', ui-monospace, monospace; }
+.ispc-reading-sections button[aria-current="true"] .ispc-reading-number { background: var(--v-terra); color: #fff; }
+.ispc-reading-mobile-index { display: none; }
+.ispc-reading-content { width: 100%; max-width: 920px; min-width: 0; padding: 32px clamp(18px, 3vw, 40px) 44px; overflow-wrap: anywhere; }
+.ispc-reading-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.ispc-reading-chip { display: inline-block; border-radius: 999px; padding: 6px 13px; color: var(--v-terra-ink); background: var(--v-terra-soft); font-size: 11.5px; font-weight: 700; }
+.ispc-reading-chip-neutral { color: var(--v-muted); background: var(--v-surface); border: 1px solid var(--v-border); }
+.ispc-reading-content h1 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.04em; line-height: 1.14; color: var(--v-terra-ink); margin: 0 0 8px; }
+.ispc-reading-subtitle { color: var(--v-muted); font-size: 14px; margin: 0 0 22px; }
+.ispc-reading-lead { font-size: 15.5px; line-height: 1.7; margin-bottom: 16px; }
+.ispc-reading-content p { white-space: pre-line; }
+.ispc-reading-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin-bottom: 18px; }
+.ispc-reading-cards .ispc-card { padding: 18px; border-radius: 18px; }
+.ispc-reading-card-tag { padding: 5px 9px; border-radius: 10px; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.ispc-reading-cards h2 { margin: 8px 0 5px; font-weight: 800; font-size: 15px; letter-spacing: -.25px; line-height: 1.35; }
+.ispc-reading-cards p { color: var(--v-muted); font-size: 14px; line-height: 1.55; }
+.ispc-reading-callout { --ispc-callout-ink: var(--v-terra-ink); --ispc-callout-dot: var(--v-terra); background: var(--v-terra-soft); padding: 20px; margin-bottom: 16px; border-radius: 20px; font-size: 14.5px; line-height: 1.65; }
+.ispc-reading-callout-warning { --ispc-callout-ink: var(--v-granate); --ispc-callout-dot: var(--v-granate); background: var(--v-granate-soft); }
+.ispc-reading-callout h2 { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 10px; color: var(--ispc-callout-ink); line-height: 1.35; }
+.ispc-reading-callout-icon { background: var(--ispc-callout-dot); color: white; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; display: grid; place-items: center; }
+.ispc-reading-callout-label { display: block; font-size: 15px; font-weight: 800; padding-top: 3px; }
+.ispc-reading-callout-title { display: block; font-size: 13px; font-weight: 700; margin-top: 3px; }
+.ispc-reading-footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.ispc-reading-footer .ispc-button:disabled { cursor: default; }
+.ispc-reading select:focus-visible { outline: 3px solid var(--v-terra-ink); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .ispc-reading { display: block; }
+  .ispc-reading-index { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--v-hair); padding: 20px 18px; }
+  .ispc-reading-topics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ispc-reading-index-topic { margin: 14px 0 8px; }
+  .ispc-reading-sections { display: none; }
+  .ispc-reading-mobile-index { display: grid; gap: 5px; }
+  .ispc-reading-mobile-index span { font-size: 12px; color: var(--v-muted); }
+  .ispc-reading-mobile-index select { width: 100%; min-width: 0; min-height: 44px; padding: 7px 10px; border: 1px solid var(--v-border); border-radius: 10px; color: var(--v-ink); background: var(--v-surface); font: inherit; font-size: 14px; }
+  .ispc-reading-content { padding-top: 22px; }
+}
+@media (max-width: 480px) {
+  .ispc-reading-footer .ispc-button { flex: 1 1 auto; padding-inline: 9px; }
+}

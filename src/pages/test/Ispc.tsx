@@ -8,25 +8,9 @@ import { ISPC_MODULES } from '../../lib/ispcCatalog';
 import Capcalera from '../../components/Capcalera';
 import { I, V } from '../../lib/v3';
 import IspcCatalogView from './IspcCatalogView';
+import ResumHistoria, { type ResumTema } from './ResumHistoria';
 
 type Recull = { questions: { font: number; num: number; pag: number | null; text: string; ops: [string, string][]; nota: string }[]; sources: { id: number; name: string }[]; annex: string };
-
-type ResumTema = { number: number; title: string; sections: { title: string; paragraphs: string[] }[] };
-
-function ResumHistoria({ temes }: { temes: ResumTema[] }) {
-  if (!temes.length) return <p className="ispc-card ispc-card-meta">El resum del temari encara no està disponible.</p>;
-
-  return <section className="ispc-study" aria-label="Temes d’Història">
-    <p className="ispc-card-meta">Obre un tema per llegir-ne el resum.</p>
-    {temes.map(tema => <details className="ispc-card ispc-details ispc-study-topic" key={tema.number}>
-      <summary><span className="ispc-study-label">Tema {tema.number}</span> {tema.title}</summary>
-      {tema.sections.map((apartat, index) => <section className="ispc-study-section" key={index}>
-        <h2>{apartat.title}</h2>
-        {apartat.paragraphs.map((text, i) => <p key={i}>{text}</p>)}
-      </section>)}
-    </details>)}
-  </section>;
-}
 
 type Topic = { slug: string; title: string; module: string; question_count: number; source_count: number };
 type Access = { user_id: string; email: string; active: boolean };
@@ -126,6 +110,7 @@ export default function Ispc() {
   }
 
   if (state === 'ready' && loadedFor === identity && slug && topic?.questions.length) return <TestSession key={identity} privateTopic={topic} />;
+  if (state === 'ready' && loadedFor === identity && showResum) return <ResumHistoria temes={resum} />;
   const filtered = (document?.questions ?? []).filter(q => `${q.text} ${q.ops.map(o => o[1]).join(' ')}`.toLocaleLowerCase('ca').includes(query.trim().toLocaleLowerCase('ca')));
   return <div className="v3-page v3-anim ispc-page">
     {(slug || selectedModule) && <Link to={slug ? `/ispc?modul=${slug.split('-')[1]}` : '/ispc'} className="ispc-back"><I n="arrow" size={15} />{slug ? 'Assignatures del mòdul' : 'Tots els mòduls'}</Link>}
@@ -138,7 +123,7 @@ export default function Ispc() {
     {state === 'denied' && <div className="ispc-card ispc-notice"><span className="ispc-icon"><I n="lock" color={V.terraInk} /></span><p>El teu compte no té autorització per accedir al material ISPC. Demana l’accés a l’administrador d’InfoPol.</p></div>}
     {state === 'error' && <div className="ispc-card" role="alert"><h2 className="ispc-card-title">No hem pogut carregar el contingut</h2><p className="ispc-card-meta" style={{ margin: '10px 0 18px' }}>Comprova la connexió i torna-ho a provar.</p><button className="ispc-button ispc-secondary" onClick={() => setReload(n => n + 1)}>Torna-ho a provar</button></div>}
     {state === 'ready' && loadedFor === identity && <>
-      {showResum ? <ResumHistoria temes={resum} /> : showRecull ? document ? <>
+      {showRecull ? document ? <>
         <p className="ispc-card-meta">Preguntes originals i annexos de l’assignatura. El material pendent de contrast es consulta sense puntuació.</p>
         <label className="ispc-search"><I n="search" size={19} color={V.muted} /><input className="ispc-input" aria-label="Cerca preguntes" placeholder="Cerca per paraula o concepte" value={query} onChange={e => setQuery(e.target.value)} /></label>
         <p className="ispc-card-meta" aria-live="polite">{filtered.length} de {document.questions.length} preguntes</p>
