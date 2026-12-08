@@ -1,5 +1,15 @@
 # ISPC compartit amb l’app
 
+## UF 1.6 · Història · 8 de desembre de 2026
+
+Publicades 60 preguntes noves, 12 per cadascun dels cinc temes del dossier 2026-2027, i adaptades les 44 entrades amb tres alternatives a quatre. Es conserven els identificadors de les adaptacions i les altres 351 entrades. El banc té 455 preguntes: 277 amb quatre opcions i 178 de vertader/fals; cap amb tres opcions.
+
+Les noves preguntes incorporen explicació, referència al temari i distractors de conceptes propers. Claus distribuïdes sense seqüència fixa: 15 de cada lletra a les noves i 11 a les adaptades. S'han corregit ambigüitats i errors d'importació en les adaptacions. Material de pràctica no oficial; dificultat editorial, encara no calibrada amb dades d'alumnes. No s'ha fet una auditoria integral de les entrades conservades ni s'han eliminat duplicats històrics.
+
+El recull compartit també està actualitzat: 566 entrades i 23 fonts, amb l'annex intacte. Verificació posterior: coincidència exacta de les 104 entrades publicades i de les 351 preservades, recull i fonts coincidents, lectura de les 455 preguntes amb rol autenticat autoritzat i `node scripts/test-ispc.mjs` correcte. Actualització del banc compartit, sense canvi de codi de l'app ni necessitat d'OTA; cal tornar a obrir l'assignatura amb connexió.
+
+Preparació: `scripts/ispc/prepara_uf16.py` i OCR local amb `scripts/ispc/ocr_uf16.cjs`. Entrades editorials, còpies prèvies, dossier, OCR i comprovants privats a `Codex/Ampliacio_UF16`, fora del repositori públic.
+
 La web i l’app consulten les mateixes taules de Supabase: `ispc_topics`, `ispc_questions` i `ispc_documents`. Les importacions de contingut s’han de fer en aquest banc únic: no cal duplicar preguntes ni publicar una nova versió per actualitzar el banc.
 
 L’entrada és `Tests → ISPC → Mòdul → Assignatura`. Els set mòduls segueixen el catàleg de l’app. Els reculls del mòdul 1 inclouen cerca, originals i annexos. Es mantenen l’autorització ISPC i les polítiques privades del servidor; cal entrar amb el mateix compte autoritzat.
