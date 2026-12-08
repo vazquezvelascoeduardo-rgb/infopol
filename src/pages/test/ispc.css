@@ -35,3 +35,12 @@
 .ispc-admin-form input { display: block; margin-top: 7px; }
 .ispc-member { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--v-hair); font-size: 13px; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .ispc-card { padding: 18px; } .ispc-module { min-height: 185px; } }
+
+.ispc-study { max-width: 760px; }
+.ispc-study-topic { margin-top: 14px; }
+.ispc-study-topic > summary { font-size: 16px; line-height: 1.5; }
+.ispc-study-label { color: var(--v-terra-ink); margin-inline-end: 6px; white-space: nowrap; }
+.ispc-study-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--v-hair); overflow-wrap: anywhere; }
+.ispc-study-section h2 { font-size: 16px; line-height: 1.4; margin: 0 0 10px; }
+.ispc-study-section p { font-size: 15px; line-height: 1.7; white-space: pre-line; margin: 0 0 10px; }
+.ispc-study-section p:last-child { margin-bottom: 0; }

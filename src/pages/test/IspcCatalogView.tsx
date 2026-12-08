@@ -27,6 +27,7 @@ export default function IspcCatalogView({ topics, moduleId, onModule }: {
     <p className="ispc-card-meta">{t.question_count} preguntes amb correcció</p>
     <div className="ispc-actions">
       {t.question_count > 0 ? <Link className="ispc-button ispc-primary" to={`/ispc/${t.slug}`}><I n="play" size={15} />Fes un test<I n="arrow" size={16} /></Link> : <span className="ispc-card-meta">Preguntes en preparació</span>}
+      {t.slug === 'ispc-1-6' && <Link className="ispc-button ispc-secondary" to={`/ispc/${t.slug}?vista=resum`}><I n="book" size={16} />Resum del temari<I n="arrow" size={16} /></Link>}
       {/^ispc-1-[1-6]$/.test(t.slug) && <Link className="ispc-button ispc-secondary" to={`/ispc/${t.slug}?vista=recull`}><I n="layers" size={16} />Recull i annexos<I n="arrow" size={16} /></Link>}
     </div>
   </article>)}</div>;
