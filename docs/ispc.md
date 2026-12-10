@@ -1,5 +1,13 @@
 # ISPC compartit amb l’app
 
+## Neteja de la UF 1.6 · 10 de desembre de 2026
+
+Revisades les 455 preguntes del banc. Retirades de la consulta pública autoritzada 70 entrades dependents de La punyalada, de la gravació Guerra Civil i fosses o de la lectura complementària Memòria històrica i dinàmiques locals. Es mantenen recuperables al servidor amb `reviewed=false`; la política existent les exclou tant a la web com a l'app. Total actiu: 385.
+
+Corregides 116 preguntes: 108 enunciats amb omissions, concordances o redacció defectuosa, i 8 entrades amb correccions només a les opcions o explicacions. Es preserven els identificadors, l'ordre de les opcions i les claus de resposta. El recull també incorpora les correccions i exclou 80 entrades (les 70 anteriors i 10 relatives a la gravació d'Àngel Casals); queden 486 entrades de consulta. Netejats els blocs audiovisuals dels annexos mixtos i retirats cinc annexos de tasques/experts. El resum del temari no s'ha modificat.
+
+Còpia prèvia, proposta exacta i registre privat a `C:/Users/edugu/Codex/Revisio_UF16_20261210/`. Validació de coincidència exacta del banc, recull i catàleg amb el servidor, més consulta amb rol autenticat autoritzat: 385 preguntes visibles i cap retirada accessible. La web actualitza el contingut en tornar a entrar; l'app renova la còpia local quan obre l'assignatura amb connexió. No cal publicar codi mòbil ni una actualització OTA per aquesta edició del banc.
+
 ## UF 1.6 · Història · 8 de desembre de 2026
 
 Publicades 60 preguntes noves, 12 per cadascun dels cinc temes del dossier 2026-2027, i adaptades les 44 entrades amb tres alternatives a quatre. Es conserven els identificadors de les adaptacions i les altres 351 entrades. El banc té 455 preguntes: 277 amb quatre opcions i 178 de vertader/fals; cap amb tres opcions.
