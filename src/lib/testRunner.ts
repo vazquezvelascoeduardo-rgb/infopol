@@ -6,6 +6,7 @@
 //   - calcul de la nota final amb la formula de l'usuari
 
 import type { TestQuestion } from '../data/tests/types';
+import { canonicalQuestionId, questionTextKey, uniqueQuestions } from './questionIdentity';
 
 export function shuffle<T>(arr: T[]): T[] {
   const out = [...arr];
@@ -41,7 +42,9 @@ export function pickQuestions(
   excludedIds: Set<string>,
   count: number,
 ): { questions: TestQuestion[]; exhausted: boolean } {
-  const available = pool.filter((q) => !excludedIds.has(q.id));
+  const excluded = new Set([...excludedIds].map(canonicalQuestionId));
+  const texts = new Set(pool.filter(q => excluded.has(canonicalQuestionId(q.id))).map(q => questionTextKey(q.text)));
+  const available = uniqueQuestions(pool).filter(q => !excluded.has(canonicalQuestionId(q.id)) && !texts.has(questionTextKey(q.text)));
   if (available.length === 0) {
     return { questions: [], exhausted: true };
   }

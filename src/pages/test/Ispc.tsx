@@ -4,6 +4,7 @@ import { useAuth } from '../../lib/auth';
 import { supabase } from '../../lib/supabase';
 import type { TestTopic, TestQuestion } from '../../data/tests/types';
 import TestSession from './TestSession';
+import IspcReviewSession from './IspcReviewSession';
 import { ISPC_MODULES } from '../../lib/ispcCatalog';
 import Capcalera from '../../components/Capcalera';
 import { I, V } from '../../lib/v3';
@@ -109,7 +110,9 @@ export default function Ispc() {
     else { setEmail(''); setMessage(enabled ? 'Accés autoritzat.' : 'Accés desactivat.'); setReload(n => n + 1); }
   }
 
-  if (state === 'ready' && loadedFor === identity && slug && topic?.questions.length) return <TestSession key={identity} privateTopic={topic} />;
+  if (state === 'ready' && loadedFor === identity && slug && topic?.questions.length) return vista === 'fallades'
+    ? <IspcReviewSession key={identity} topic={topic} owner={user!.id} />
+    : <TestSession key={identity} privateTopic={topic} />;
   if (state === 'ready' && loadedFor === identity && showResum) return <ResumHistoria temes={resum} />;
   const filtered = (document?.questions ?? []).filter(q => `${q.text} ${q.ops.map(o => o[1]).join(' ')}`.toLocaleLowerCase('ca').includes(query.trim().toLocaleLowerCase('ca')));
   return <div className="v3-page v3-anim ispc-page">

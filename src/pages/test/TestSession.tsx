@@ -25,6 +25,9 @@ import {
 import { I, Mono, V } from '../../lib/v3';
 import ReportQuestionButton from '../../components/ReportQuestionButton';
 import ConfigTest, { type ConfigEscollida } from './ConfigTest';
+import { useAuth } from '../../lib/auth';
+import { ispcReview } from '../../lib/ispcReview';
+import { uniqueQuestions } from '../../lib/questionIdentity';
 import { SIMULACRE_MOSSOS, RUTA_PART2, desaPart1 } from '../../lib/simulacre';
 
 type Mode = 'exam' | 'study'; // exam = simulacre, study = interactiu
@@ -63,7 +66,11 @@ const REPAS_SLUG = 'repas';
 /** Categories que entren al test aleatori (slug 'mixt'). */
 const CATEGORIES_MIXT = new Set(['temari', 'cultura', 'actualitat']);
 
-export default function TestSession({ privateTopic }: { privateTopic?: TestTopic } = {}) {
+export default function TestSession({ privateTopic, privateReview = false, onReviewRestart }: { privateTopic?: TestTopic; privateReview?: boolean; onReviewRestart?: () => void } = {}) {
+  const { user } = useAuth();
+  const [saveError, setSaveError] = useState(false);
+  const [syncPending, setSyncPending] = useState(false);
+  const review = useMemo(() => privateTopic && user ? ispcReview(user.id) : null, [privateTopic, user?.id]);
   const { slug = '' } = useParams();
   const { t } = useT();
   const location = useLocation();
@@ -105,13 +112,13 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
       if (isActualitatRoute) return getAllActualitatQuestions();
       return getAllQuestions();
     }
-    return topic?.questions ?? [];
+    return uniqueQuestions(topic?.questions ?? []);
   }, [isAll, isEverything, isMix, isRepas, isMossosRoute, isCulturaRoute, isActualitatRoute, topic]);
 
   // Per a 'tot', el progrés és la unió dels temes del cos corresponent.
   // Per a 'repas', no usem progrés (les preguntes es repeteixen segons SRS).
   const answeredIds: Set<string> = useMemo(() => {
-    if (isRepas) return new Set<string>();
+    if (isRepas || privateReview) return new Set<string>();
     if (isAll) {
       const set = new Set<string>();
       for (const tp of TOPICS) {
@@ -129,7 +136,7 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
       return set;
     }
     return getAnsweredIds(slug);
-  }, [slug, isAll, isEverything, isMix, isRepas, isMossosRoute, isCulturaRoute, isActualitatRoute]);
+  }, [slug, isAll, isEverything, isMix, isRepas, privateReview, isMossosRoute, isCulturaRoute, isActualitatRoute]);
 
   // Nomes per al hook reactiu (re-render quan canvia localStorage).
   useTopicProgress(slug);
@@ -156,7 +163,7 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
         : isAll
           ? t('test.list.allMixed')
           : topic!.title;
-  const remaining = isRepas ? pool.length : pool.length - answeredIds.size;
+  const remaining = isRepas || privateReview ? pool.length : pickQuestions(pool, answeredIds, pool.length).questions.length;
 
   // Quan s'hi arriba des del full de configuració, la pantalla de
   // selecció ja s'ha contestat: el test arrenca sol amb el que s'hi ha
@@ -209,7 +216,7 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
   function startRepas(includeNotDue: boolean) {
     const newPool = buildRepasPool({ onlyDue: !includeNotDue, max: 50 });
     if (newPool.length === 0) return;
-    const shuffled = newPool.map((q) => shuffleQuestion(q));
+    const shuffled = uniqueQuestions(newPool).map((q) => shuffleQuestion(q));
     setState({
       phase: 'run',
       mode: 'study',
@@ -261,6 +268,10 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
       nextRevealed.add(state.index);
     }
     setState({ ...state, answers: next, revealedIdx: nextRevealed });
+    if (review && state.mode === 'study') {
+      void review.record(slug, [{ id: state.questions[state.index].question.id, correct: idx === state.questions[state.index].correctIndex }])
+        .then(() => setSaveError(false)).catch(() => setSaveError(true));
+    }
 
     // Auto-avanç:
     //  · mode 'exam' (simulacre): sempre auto-avança ràpid (450 ms) per
@@ -312,8 +323,20 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
     if (state.index > 0) setState({ ...state, index: state.index - 1 });
   }
 
+  function savePrivateAnswers() {
+    if (state.phase === 'select') return;
+    if (review) {
+      const answers = state.questions.flatMap((q, i) => state.answers[i] == null ? [] : [{ id: q.question.id, correct: state.answers[i] === q.correctIndex }]);
+      void review.record(slug, answers).then(() => {
+        setSaveError(false);
+        return review.load(slug);
+      }).then(result => setSyncPending(!result.synced)).catch(() => setSaveError(true));
+    }
+  }
+
   function finishTest() {
     if (state.phase !== 'run') return;
+    savePrivateAnswers();
 
     // ── 0) Marquem que l'usuari ha acabat (com a mínim) un test ──
     // El RegisterNudge escolta aquest event per oferir registre als visitants.
@@ -345,7 +368,7 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
     }
 
     // ── 2) Mode repàs: no toca el progrés del temari ni les stats globals ──
-    if (isRepas) {
+    if (isRepas || privateReview) {
       const durationSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
       setState({
         phase: 'result',
@@ -429,6 +452,8 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-6">
+      {saveError && <div role="alert"><p>No s’han pogut desar les fallades. Comprova l’espai disponible.</p><button className="ispc-button ispc-secondary" onClick={savePrivateAnswers}>Torna a desar</button></div>}
+      {syncPending && <p role="status">Fallades desades al dispositiu. Es sincronitzaran quan tornis a obrir el repàs amb connexió.</p>}
       {state.phase === 'select' && (
         isRepas ? (
           <RepasListPhase onStart={startRepas} />
@@ -439,7 +464,7 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
             remaining={remaining}
             onStart={startTest}
             onReset={onResetTopic}
-            isRepas={isRepas}
+            isRepas={isRepas || privateReview}
           />
         )
       )}
@@ -463,7 +488,7 @@ export default function TestSession({ privateTopic }: { privateTopic?: TestTopic
           isAll={isAll}
           corpsRoot={corpsRoot}
           esSimulacre={esSimulacre}
-          onRestart={() => setState({ phase: 'select' })}
+          onRestart={() => { if (privateReview && onReviewRestart) onReviewRestart(); else setState({ phase: 'select' }); }}
         />
       )}
     </div>

@@ -18,3 +18,6 @@ _import*/
 
 # Carpeta temporal per a fitxes generades en PDF (no es publiquen al web).
 _tmp_pdf/
+
+# Estat temporal del CLI de Supabase.
+supabase/.temp/

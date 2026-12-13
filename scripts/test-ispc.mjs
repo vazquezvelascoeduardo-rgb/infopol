@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
+import { build } from 'esbuild';
 
 async function carrega(path) {
-  const source = await readFile(new URL(path, import.meta.url), 'utf8');
-  const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
+  const { fileURLToPath } = await import('node:url');
+  const result = await build({ entryPoints: [fileURLToPath(new URL(path, import.meta.url))], bundle: true, write: false, platform: 'node', format: 'esm', target: 'es2022' });
+  const outputText = result.outputFiles[0].text;
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
 }
 

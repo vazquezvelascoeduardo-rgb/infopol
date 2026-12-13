@@ -47,3 +47,15 @@ Referents locals de format: exàmens etiquetats 37a promoció i CFBP20/21, i qü
 Preparació: `scripts/ispc/prepara_uf26.py`, entrada editorial privada `uf26_avancat.txt` exclosa de Git. Còpia prèvia, JSON, revisió i dos PDF locals a `Codex/Tests_UF26_Mediacio`. Validació: 60 coincidències exactes amb el servidor, cinc entrades anteriors intactes, lectura autoritzada de 65 preguntes, quatre opcions úniques per pregunta, distribució equilibrada de claus i comprovació del text i dels marges dels PDF. Les preguntes s'incorporen al banc de la UF; els tres tests fixos de 20 s'ofereixen als PDF.
 
 Ampliació posterior de la UF 2.1: 30 preguntes addicionals (15 del tema 2 i 15 del tema 3), amb quatre alternatives, justificació i referència al temari 2026-2027. El banc passa a 95 preguntes: 90 dels temes 2 i 3 més les 5 inicials. Preparació amb `scripts/ispc/prepara_uf21_ampliacio30.py`; entrades editorials privades excloses de Git. Validació: 30 coincidències exactes entre el fitxer revisat i el servidor, absència de duplicats de text i lectura autoritzada de les 95 preguntes.
+
+## Duplicats i repàs per UF · 13 de desembre de 2026
+
+La revisió d'Història retira 179 còpies o formulacions equivalents amb `reviewed=false`: de 385 a 206 preguntes actives. Les 70 retirades en la neteja audiovisual es mantenen inactives. No s'alteren les opcions ni les claus dels representants conservats. Còpia prèvia i correspondències a `Codex/Revisio_duplicats_UF16_20261212`, fora del repositori públic. El recull documental conserva les fonts originals.
+
+`questionIdentity.ts` evita repeticions per identificador, enunciat normalitzat i equivalències d'Història abans de limitar la sessió. Les equivalències també cobreixen còpies antigues descarregades. No es barregen les opcions ISPC.
+
+Cada UF ofereix «Repassa les fallades». `ispc_review` comparteix els identificadors pendents entre web i app amb RLS de propietari i autorització ISPC. L'RPC amb `security invoker` només admet preguntes vigents de la UF i conserva la resposta més recent. Un encert resol la fallada; una pregunta en blanc no modifica el registre. No es poden recuperar fallades antigues que els clients no desaven.
+
+`ispcReviewCore.ts` és idèntic als dos clients: persistència separada per compte, cua serialitzada per UF, sincronització al final del test i en obrir el repàs. Si falta xarxa, es conserva la cua local. El repàs només presenta preguntes retornades pel banc autoritzat actual. La web no desa enunciats; l'app utilitza la descàrrega ISPC existent.
+
+Validació: `node scripts/test-ispc.mjs`, `node scripts/test-ispc-review.mjs` (també amb `../infopol-app`), `scripts/prova-ispc-repas.cjs` amb Playwright, build web i TypeScript/app. Prova transaccional del servidor: fallada → encert, cua antiga, lectura/escriptura entre comptes denegades i 206 preguntes visibles amb rol autoritzat. Les dades de prova es reverteixen.
