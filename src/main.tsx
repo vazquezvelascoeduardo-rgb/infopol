@@ -9,7 +9,6 @@ import { applyInitialTheme } from './lib/theme';
 import { applyInitialTextSize } from './lib/fontSize';
 import { LocaleProvider } from './lib/i18n';
 import { AuthProvider } from './lib/auth';
-import { exposeNomenclatorToWindow } from './lib/cataleg-nomenclator';
 import { initSentry, SentryErrorBoundary, captureException } from './lib/sentry';
 
 // Sentry s'inicialitza el primer de tot per capturar errors de qualsevol
@@ -78,11 +77,6 @@ window.addEventListener('load', () => {
     try { sessionStorage.removeItem(CHUNK_RELOAD_KEY); } catch { /* noop */ }
   }, 5000);
 });
-// Exposa l'índex de conceptes oficials del nomenclàtor SCT al window
-// perquè els scripts de les fitxes HTML (rendaritzades en vanilla JS
-// dins HtmlInline) puguin reutilitzar la mateixa font de veritat.
-exposeNomenclatorToWindow();
-
 // ErrorBoundary arrel: si peta qualsevol component, en lloc d'una pàgina
 // en blanc l'usuari veu un missatge digne + es notifica a Sentry.
 function ErrorFallback({ resetError }: { error: unknown; resetError: () => void }) {

@@ -1,3 +1,5 @@
+import { articleSct } from './article-sct';
+import { guiaPermis } from './permisos-sct';
 // Parser i índex del catàleg d'infraccions de trànsit (SCT 2026).
 //
 // El catàleg viu com a HTML dins de
@@ -54,6 +56,7 @@ export type CatalegRow = {
 
 // Etiquetes humanes per a cada pestanya.
 const LAW_META: Record<string, { short: string; full: string }> = {
+  repc: { short: 'REPC', full: 'Autoescoles (RD 1295/2003)' },
   lsv: {
     short: 'LSV',
     full: 'Llei de Seguretat Vial (RDL 6/2015)',
@@ -111,6 +114,7 @@ const PANEL_TO_LAW_ID: Record<string, string> = {
   'p-rgc': 'rgc',
   'p-cond': 'rgcond',
   'p-rgv': 'rgv',
+  'p-repc': 'repc',
   'p-seg': 'seg',
   'p-vmp': 'rgv', // les infraccions VMP són majoritàriament del RGV (art. 22)
   'p-bar': 'vel',
@@ -213,10 +217,7 @@ function indexAlcCard(
       const t = clean(spans[2].textContent);
       if (t && t !== '—') points = t;
     }
-    // Severity inferida per la classe `heavy` del `.eur-pill` (multa alta).
-    let severity: Severity | undefined;
-    if (fineEl.classList.contains('heavy')) severity = 'MG';
-    else if (fineEl.classList.contains('eur-pill')) severity = 'G';
+    const severity = 'MG'; // Alcoholèmia, art. 77.c TRLSV
     ctx.rows.push({
       lawId: ctx.lawId,
       lawShort: ctx.meta.short,
@@ -352,6 +353,24 @@ export function getCatalegRows(): CatalegRow[] {
     const sections = panel.querySelectorAll('.sec');
     for (const section of Array.from(sections)) {
       const sTitle = clean(section.querySelector('.sec-head')?.textContent);
+      // L'annex IV disposa els límits en columnes i els trams en files.
+      const barem = section.querySelector('.barem-tbl');
+      if (barem && lawId === 'vel' && barem.querySelector('td.multa')) {
+        const limits = Array.from(barem.querySelectorAll('thead tr:last-child th'), th => clean(th.textContent));
+        for (const tr of Array.from(barem.querySelectorAll('tbody tr'))) {
+          const camps = Array.from(tr.querySelectorAll('td'), td => clean(td.textContent));
+          limits.forEach((limit, i) => {
+            const tram = camps[i+1].replace(/^\+/, 'a partir de ');
+            const concepte = 'Excés de velocitat · límit '+limit+' km/h · '+tram+' km/h';
+            rows.push({ lawId, lawShort:meta.short, lawFull:meta.full, sectionTitle:sTitle,
+              concepte, fine:camps[13], points:camps[14]==='—' ? undefined : camps[14],
+              severity:camps[0].includes('MOLT') ? 'MG':'G',
+              nota:'Annex IV LSV. En accessos interurbans a ciutats per autopista o autovia amb límit inferior a 100 km/h, la multa segueix el límit senyalitzat però els altres efectes es calculen amb el de 100 km/h.',
+              conceptHtml:concepte, searchText:normalize(concepte),
+            });
+          });
+        }
+      }
 
       // Algunes seccions intercalen `.sec-sub` com a divisor entre
       // taules. Caminem fills directes per propagar el subgrup actual
@@ -395,7 +414,7 @@ export function getCatalegRows(): CatalegRow[] {
   const seen = new Set<string>();
   const deduped: CatalegRow[] = [];
   for (const r of rows) {
-    const key = `${r.lawId}|${normalize(r.article ?? '')}|${normalize(r.concepte).slice(0, 80)}|${r.opcio ?? ''}|${r.vigentDesDe ?? ''}|${r.vigentFins ?? ''}`;
+    const key = `${r.lawId}|${normalize(r.article ?? '')}|${normalize(r.concepte)}|${r.opcio ?? ''}|${r.vigentDesDe ?? ''}|${r.vigentFins ?? ''}|${r.fine}|${r.points}|${r.estat}|${r.subgroup ?? ""}`;
     if (seen.has(key)) continue;
     seen.add(key);
     deduped.push(r);
@@ -411,17 +430,47 @@ export function getCatalegRows(): CatalegRow[] {
 export function searchCataleg(query: string): CatalegRow[] {
   const q = query.trim();
   if (q.length < 2) return [];
-  const tokens = normalize(q).split(/\s+/).filter((t) => t.length >= 2);
-  if (tokens.length === 0) return [];
-
-  // Per cada token, l'expandim al seu grup de sinònims (si en té).
-  const expanded = tokens.map(expandToken);
-
   const all = getCatalegRows();
-  return all.filter((r) =>
-    // Cada grup ha de tenir AL MENYS un sinònim al text de la fila.
-    expanded.every((group) => group.some((syn) => r.searchText.includes(syn))),
-  );
+  const terme = normalize(q);
+  const article = articleSct(terme);
+  if (article) return all.filter(article);
+  const literals = all.filter(r => normalize(r.concepte) === terme);
+  if (literals.length) return literals;
+  const mots: Record<string,string> = {
+    velocidad:'velocitat', limite:'limit', autoescuela:'autoescola', inscripcion:'inscripcio', registro:'registre', certificado:'certificat',
+    mando:'comandament', sin:'sense', puntos:'punts', caducado:'caduca', vencido:'caduca',
+    caducat:'caduca', suspendido:'suspes', circulacion:'circulacio', conducir:'conduir',
+    permiso:'permis', carnet:'permis', carne:'permis', licencia:'permis', lleva:'portar',
+    rojo:'vermell', semaforo:'semafor', acera:'vorera', aparcado:'estacion', coche:'cotxe'
+  };
+  const tokens = terme.replace(/\bno (lleva|porta)\b/g,'portar').split(/\s+/)
+    .filter(t=>t.length>=2 && !/^(el|la|de|del|en|al|amb|con|per|para|un|una)$/.test(t))
+    .map(t=>Object.prototype.hasOwnProperty.call(mots,t)?mots[t]:t);
+  if (!tokens.length) return [];
+  const permis = tokens.includes('permis');
+  const expanded = tokens.map(expandToken);
+  const vistos = new Set<string>();
+  const ordre = permis ? [...all].sort((a,b)=>Number(!!b.nota)-Number(!!a.nota)) : all;
+  return ordre.filter(r => {
+    const g = permis ? guiaPermis(r) : undefined;
+    if (permis && !g) return false;
+    if (permis && /\b(carnet|carne)\b/.test(terme) && g?.grup !== 'Conduir' && g?.grup !== 'Art. 384 CP') return false;
+    const text = normalize([r.lawId==='vel' && r.subgroup ? 'alcoholemia '+r.subgroup : '',r.lawId==='seg' ? 'sense asseguranca' : '',r.concepte,r.article,r.lawShort,r.fine,r.dte,r.points && r.points+' punts',r.opcio,g?.titol,g?.mots].join(' '));
+    const trobat = expanded.every((group,i) => {
+      const t = tokens[i];
+      if (permis && t==='permis') return true;
+      if (permis && t==='punts') return g?.titol==='Pèrdua total de punts';
+      if (permis && t==='portar') return !!g?.mots.includes('portar');
+      if (t==='patinete'||t==='patinet'||t==='vmp') return /vmp|vpl|patinet|mobilitat personal/.test(text);
+      if (t==='movil'||t==='mobil') return /\bmobils?\b|telefon/.test(text);
+      return group.some(syn=>text.includes(syn));
+    });
+    if (!trobat || !g || g.grup === 'Temporals') return trobat;
+    const clau = [r.lawId,r.article,g.titol,r.opcio,r.fine,r.points,r.font ? r.estat : undefined,r.vigentDesDe,r.vigentFins].join('|');
+    if (vistos.has(clau)) return false;
+    vistos.add(clau);
+    return true;
+  });
 }
 
 // ── Sinònims i variacions habituals ──────────────────────────────

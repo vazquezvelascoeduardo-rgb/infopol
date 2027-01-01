@@ -15,7 +15,7 @@ import {
   type CatalegRow,
   type Severity,
 } from '../lib/cataleg-parser';
-import { findOfficialConcept } from '../lib/cataleg-nomenclator';
+
 import { avisVigencia, permetButlleta } from '../lib/sct-vigencia';
 import Capcalera from '../components/Capcalera';
 import { A, Ic, Mono, Card } from '../lib/design';
@@ -59,8 +59,8 @@ export default function Superbuscador() {
       <Capcalera
         kicker="Catàleg SCT 2026"
         titol="Superbuscador d'infraccions"
-        lead="Cerca per concepte, article, multa o punts a totes les normes alhora."
-        xifres={[{ valor: allRows.length.toLocaleString('ca-ES'), label: 'infraccions' }, { valor: String(laws.length), label: 'normes' }]}
+        lead="Font: Generalitat de Catalunya · Servei Català de Trànsit, 01/10/2026. Resums propis d’InfoPol sense caràcter oficial. Contrasteu la normativa vigent."
+        xifres={[{ valor: allRows.length.toLocaleString('ca-ES'), label: 'fitxes' }, { valor: String(laws.length), label: 'normes' }]}
       />
 
       {/* Input gran */}
@@ -213,8 +213,6 @@ function escapeRegExp(s: string): string {
 // ── Drawer de detall ─────────────────────────────────────────────
 function pickOfficialConcept(row: CatalegRow): { text: string; official: boolean } {
   if (row.font) return { text: row.concepte, official: permetButlleta(row) };
-  const found = findOfficialConcept(row.lawId, row.article, row.concepte);
-  if (found) return { text: found.concept, official: true };
   return { text: row.concepte, official: false };
 }
 
@@ -293,7 +291,7 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
           <h2 style={{ margin: 0, fontFamily: A.display, fontWeight: 700, fontSize: 20, lineHeight: 1.25, color: A.ink }}>{official.text}</h2>
           {official.official && (
             <span style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: A.sans, fontSize: 12, fontWeight: 600, borderRadius: 10, padding: '5px 10px', background: A.greenSoft, color: A.greenInk }}>
-              <Ic name="check" size={13} color={A.greenInk} sw={3} /> Concepte oficial del nomenclàtor
+              <Ic name="check" size={13} color={A.greenInk} sw={3} /> Referència del comunicat SCT
             </span>
           )}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: 10 }}>
@@ -305,7 +303,7 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
           </div>
           <section style={{ borderRadius: 14, padding: 16, background: A.purpleSoft }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
-              <Mono size={11} color={A.purpleInk}>Text per al butlletí</Mono>
+              <Mono size={11} color={A.purpleInk}>Resum orientatiu · comproveu el text oficial</Mono>
               <button onClick={copyText} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', cursor: 'pointer', borderRadius: 10, padding: '6px 12px', background: A.card, color: A.purpleInk, fontFamily: A.display, fontWeight: 700, fontSize: 12.5 }}>
                 {copied ? <><Ic name="check" size={14} color={A.purpleInk} sw={3} /> Copiat</> : <><Ic name="doc" size={14} color={A.purpleInk} /> Copiar</>}
               </button>

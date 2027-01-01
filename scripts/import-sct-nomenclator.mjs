@@ -11,6 +11,7 @@ import path from 'node:path';
 const RAW_TXT = '_tmp_pdf/sct_nomenclator_raw.txt';
 const OUT_JSON = 'src/data/sct-nomenclator.json';
 
+if (fs.existsSync(OUT_JSON) && JSON.parse(fs.readFileSync(OUT_JSON,'utf8')).meta?.edicio) throw Error('Importador antic de febrer desactivat. Utilitzeu actualitza-resums-sct.mjs amb les dades revisades.');
 const lines = fs.readFileSync(RAW_TXT, 'utf8').split(/\r?\n/);
 
 // ─── Fronteres de llei ────────────────────────────────────────────

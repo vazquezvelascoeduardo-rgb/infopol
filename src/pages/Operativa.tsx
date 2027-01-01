@@ -260,7 +260,7 @@ function OpInici({ ctx }: { ctx: OCtx }) {
         />
         <TargetaGran
           fons={V.terra} fg="#fff" tint="rgba(255,255,255,.22)" tintFg="#fff"
-          icona="car" titol="Catàleg SCT" sub="Nomenclàtor complet 2026"
+          icona="car" titol="Catàleg SCT" sub="Resums · SCT 01/10/2026"
           onClick={() => ctx.go('cataleg')}
         />
       </div>
