@@ -1,3 +1,6 @@
+import { useAuth } from '../lib/auth';
+import { useGuia } from '../lib/useGuia';
+import { clauFet, consell } from '../lib/situacions';
 // SuperBuscador d'infraccions de Trànsit (rediseny Claude Design 2026).
 // Cerca transversal a TOT el catàleg SCT 2026 (LSV, RGC, RGCond, RGV,
 // Assegurança i Codi Penal) sense canviar de pestanya.
@@ -23,25 +26,54 @@ import { A, Ic, Mono, Card } from '../lib/design';
 export default function Superbuscador() {
   // La cerca pot arribar pre-omplida des d'altres pàgines (Operativa,
   // topbar global) via ?q=… — la llegim un cop per inicialitzar el camp.
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const [q, setQ] = useState(() => params.get('q') ?? '');
   const dq = useDeferredValue(q);
   const [selected, setSelected] = useState<CatalegRow | null>(null);
 
-  // Mantenim l'URL sincronitzat amb la cerca (sense afegir entrades a
-  // l'historial) perquè es pugui compartir/recarregar amb el mateix estat.
-  useEffect(() => {
-    const cur = params.get('q') ?? '';
-    if (q === cur) return;
-    const next = new URLSearchParams(params);
-    if (q) next.set('q', q);
-    else next.delete('q');
-    setParams(next, { replace: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q]);
-
+  // Les consultes escrites es mantenen al dispositiu.
   const allRows = useMemo(() => getCatalegRows(), []);
-  const results = useMemo(() => (dq.length >= 2 ? searchCataleg(dq) : []), [dq]);
+  const {user}=useAuth();
+  const clau='infopol.sct.'+(user?.id??'local');
+  const [preferides,desa]=useState<string[]>([]);
+  const [recents,historial]=useState<string[]>([]);
+  const [errorDesat,error]=useState(false);
+  useEffect(()=>{
+    function llegeix(k:string):string[]{
+      try{const dades=JSON.parse(localStorage.getItem(clau+k)??'[]');return Array.isArray(dades)?dades.filter(x=>typeof x==='string'):[]}
+      catch{return []}
+    }
+    desa(llegeix('.preferides'));historial(llegeix('.recents'));
+  },[clau]);
+  function guarda(k:string,dades:string[]){
+    try{localStorage.setItem(clau+k,JSON.stringify(dades))}catch{error(true)}
+  }
+  const preferits=dq==='★ Preferides';
+  const base=useMemo(()=>preferits?allRows.filter(r=>preferides.includes(clauFet(r))):dq.length>=2?searchCataleg(dq):[],[dq,allRows,preferides,preferits]);
+  const guia=useGuia(dq,allRows,base);
+  const results=guia.files;
+  useEffect(()=>{
+    const terme=dq.trim();
+    if(preferits||terme.length<3||!base.length||terme.length>70||recents[0]===terme)return;
+    const t=setTimeout(()=>{
+      const nou=[terme,...recents.filter(x=>!x.startsWith(terme)&&!terme.startsWith(x))].slice(0,8);
+      historial(nou);guarda('.recents',nou);
+    },900);
+    return ()=>clearTimeout(t);
+  },[dq,recents,preferits,base,clau]);
+  const boto=(nom:string,fes:()=>void,actiu=false)=><button type="button" key={nom} aria-pressed={actiu} onClick={fes}
+    style={{border:'1px solid '+(actiu?A.purple:A.line),background:actiu?A.purple:A.card,color:actiu?'white':A.purpleInk,borderRadius:18,padding:'8px 13px',fontFamily:A.sans,fontSize:13,fontWeight:700,cursor:'pointer'}}>{nom}</button>;
+  const fila={display:'flex',gap:7,flexWrap:'wrap' as const,alignItems:'center'};
+  const eines=(r:CatalegRow)=>{
+    const id=clauFet(r),preferida=preferides.includes(id),triat=guia.comparats.includes(r);
+    return <div style={{...fila,justifyContent:'flex-end',margin:'5px 0 8px'}}>
+      {boto(preferida?'★ Desada':'☆ Desa',()=>{
+        const noves=preferida?preferides.filter(x=>x!==id):[id,...preferides];
+        desa(noves);guarda('.preferides',noves);
+      },preferida)}
+      {(triat||guia.comparats.length<3)&&boto(triat?'✓ Seleccionada':'+ Compara',()=>{guia.compara(r);document.getElementById('eines-sct')?.scrollIntoView({block:'start'})},triat)}
+    </div>;
+  };
 
   const grouped = useMemo(() => {
     const m = new Map<string, CatalegRow[]>();
@@ -71,7 +103,7 @@ export default function Superbuscador() {
           autoFocus
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="Ex.: conduir sense permís, mòbil, 0,30 mg/l, 500…"
+          placeholder="Ex.: rodes llises, mòbil a la mà, art. 76.G…"
           style={{ width: '100%', border: `2px solid ${A.purple}`, background: A.card, borderRadius: 18, padding: '16px 44px 16px 50px', fontFamily: A.display, fontWeight: 600, fontSize: 16.5, color: A.ink, outline: 'none', boxShadow: A.shadow, boxSizing: 'border-box' }}
         />
         {q && (
@@ -81,18 +113,42 @@ export default function Superbuscador() {
         )}
       </div>
 
-      {/* Resultats */}
+      <div id="eines-sct" style={{display:'grid',gap:12,marginBottom:18,scrollMarginTop:90}}>
+        <div style={fila}>
+          {boto('★ Preferides · '+preferides.length,()=>setQ(preferits?'':'★ Preferides'),preferits)}
+          {guia.accions.map(a=>boto(a.nom,a.fes,a.actiu))}
+        </div>
+        {errorDesat&&<small>Emmagatzematge local no disponible.</small>}
+        {!dq&&recents.length>0&&<div style={fila}><Mono color={A.inkMuted}>Recents</Mono>{recents.map(t=>boto(t,()=>setQ(t)))}{boto('Neteja',()=>{historial([]);guarda('.recents',[])})}</div>}
+        {guia.correccio&&<small>Cerca aproximada · {guia.correccio}</small>}
+        {guia.respostes.length>0&&<Card pad={16}>
+          <div style={{fontWeight:800,fontSize:17,marginBottom:12}}>{guia.pregunta}</div>
+          <div style={fila}>{guia.respostes.map(a=>boto(a.nom,a.fes,a.actiu))}</div>
+          {guia.pista&&<p style={{marginBottom:0,lineHeight:1.55}}>{guia.pista}</p>}
+        </Card>}
+        {guia.comparacio.length>0&&<div style={{display:'flex',gap:10,overflowX:'auto',paddingBottom:6}}>
+          {guia.comparacio.map(c=><article key={clauFet(c.r)} style={{flex:'1 0 210px',padding:16,borderRadius:16,background:A.purpleSoft,color:A.ink,maxWidth:360}}>
+            <strong>{c.nom}</strong>
+            <div style={{marginTop:10,color:A.purpleInk,fontWeight:700,fontSize:14}}>{c.dades}</div>
+            <p style={{fontSize:14,lineHeight:1.5}}>{c.pista}</p>
+            {c.avis&&<p style={{fontWeight:700,fontSize:12}}>{c.avis}</p>}
+            {boto('Veure fitxa',()=>setSelected(c.r))}
+            {guia.comparats.includes(c.r)&&boto('Treu',()=>guia.compara(c.r))}
+          </article>)}
+        </div>}
+      </div>
       {q.length === 0 && <EmptyState onPick={setQ} />}
       {q.length > 0 && q.length < 2 && (
         <p style={{ fontFamily: A.sans, fontSize: 14, color: A.inkMuted, fontStyle: 'italic' }}>Escriu almenys 2 caràcters…</p>
       )}
-      {q.length >= 2 && results.length === 0 && (
+      {dq !== q && <p role="status">Cercant…</p>}
+      {dq === q && q.length >= 2 && results.length === 0 && (
         <Card pad={28} style={{ textAlign: 'center', borderStyle: 'dashed' }}>
-          <Mono color={A.inkMuted}>Cap resultat per «{q}»</Mono>
+          <Mono color={A.inkMuted}>{preferits?'Encara no has desat cap fitxa. Fes servir ☆ Desa.':'Cap resultat per «'+q+'»'}</Mono>
         </Card>
       )}
 
-      {results.length > 0 && (
+      {dq === q && results.length > 0 && (
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
             <span style={{ fontFamily: A.display, fontWeight: 800, fontSize: 18, color: A.purple }}>{results.length}</span>
@@ -100,7 +156,7 @@ export default function Superbuscador() {
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
             {grouped.map(([lawId, items]) => (
-              <LawSection key={lawId} lawId={lawId} items={items} q={dq} onSelect={setSelected} />
+              <LawSection eines={eines} key={lawId} lawId={lawId} items={items} q={dq} onSelect={setSelected} />
             ))}
           </div>
         </>
@@ -127,7 +183,7 @@ function EmptyState({ onPick }: { onPick: (q: string) => void }) {
   );
 }
 
-function LawSection({ lawId, items, q, onSelect }: { lawId: string; items: CatalegRow[]; q: string; onSelect: (row: CatalegRow) => void }) {
+function LawSection({ lawId, items, q, onSelect, eines }: { eines:(r:CatalegRow)=>React.ReactNode; lawId: string; items: CatalegRow[]; q: string; onSelect: (row: CatalegRow) => void }) {
   const color = getLawColor(lawId);
   return (
     <section>
@@ -137,7 +193,7 @@ function LawSection({ lawId, items, q, onSelect }: { lawId: string; items: Catal
         <span style={{ marginLeft: 'auto', fontFamily: A.mono, fontSize: 12, opacity: 0.7, color }}>{items.length}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {items.map((r, i) => <ResultRow key={i} row={r} q={q} color={color} onSelect={onSelect} />)}
+        {items.map((r, i) => <div key={i}><ResultRow row={r} q={q} color={color} onSelect={onSelect} />{eines(r)}</div>)}
       </div>
     </section>
   );
@@ -301,6 +357,7 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
                 <div style={{ marginTop: 3, fontFamily: A.display, fontWeight: 700, fontSize: 15, color: k.ink }}>{at.value}</div>
               </div>; })}
           </div>
+          <p style={{lineHeight:1.5}}><strong>Què cal comprovar? </strong>{consell(row)}</p>
           <section style={{ borderRadius: 14, padding: 16, background: A.purpleSoft }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
               <Mono size={11} color={A.purpleInk}>Resum orientatiu · comproveu el text oficial</Mono>

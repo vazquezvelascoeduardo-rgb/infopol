@@ -1,3 +1,4 @@
+import { situacions } from './situacions';
 import { articleSct } from './article-sct';
 import { guiaPermis } from './permisos-sct';
 // Parser i índex del catàleg d'infraccions de trànsit (SCT 2026).
@@ -451,7 +452,7 @@ export function searchCataleg(query: string): CatalegRow[] {
   const expanded = tokens.map(expandToken);
   const vistos = new Set<string>();
   const ordre = permis ? [...all].sort((a,b)=>Number(!!b.nota)-Number(!!a.nota)) : all;
-  return ordre.filter(r => {
+  return situacions(q, all, ordre.filter(r => {
     const g = permis ? guiaPermis(r) : undefined;
     if (permis && !g) return false;
     if (permis && /\b(carnet|carne)\b/.test(terme) && g?.grup !== 'Conduir' && g?.grup !== 'Art. 384 CP') return false;
@@ -470,7 +471,7 @@ export function searchCataleg(query: string): CatalegRow[] {
     if (vistos.has(clau)) return false;
     vistos.add(clau);
     return true;
-  });
+  }));
 }
 
 // ── Sinònims i variacions habituals ──────────────────────────────
