@@ -1,3 +1,4 @@
+import { amplia, guiaSct } from './guies-sct';
 // Índex local. Una coincidència orienta la consulta, no qualifica els fets.
 export type Fet = { lawId:string; lawShort:string; article?:string; concepte:string; subgroup?:string; fine?:string; points?:string; dte?:string; opcio?:string; nota?:string; estat?:string; vigentFins?:string; vigentDesDe?:string }
 export const clauFet = (r:Fet)=>[r.lawId,r.article,r.concepte,r.subgroup,r.opcio,r.fine,r.points,r.vigentDesDe,r.vigentFins].join('|');
@@ -131,6 +132,10 @@ export function interpreta<T extends Fet>(q:string,files:T[]){
 }
 export function situacions<T extends Fet>(q:string,files:T[],base:T[]):T[]{
   if(!q||/^(?:\w+ )?art(?:icle|iculo)?\.?\s*\d|^\d/i.test(q)||base.some(r=>net(r.concepte)===net(q)))return base;
+  return amplia(q,files,perFets(q,files,base));
+}
+
+function perFets<T extends Fet>(q:string,files:T[],base:T[]):T[]{
   const {opcions,frase,original}=interpreta(q,files);
   const tria=(patro:RegExp)=>[...new Set(opcions.filter(o=>patro.test(o.nom)).flatMap(o=>o.files))];
   const cerca=(p:RegExp)=>files.filter(r=>r.nota?.startsWith('Resum InfoPol')&&p.test(text(r)));
@@ -192,6 +197,8 @@ export function situacions<T extends Fet>(q:string,files:T[],base:T[]):T[]{
   return [...new Set([...opcions.flatMap(o=>o.files),...base])];
 }
 export function consell(r:Fet){
+  const guia=guiaSct(r);
+  if(guia)return guia.pregunta;
   if(r.lawId==='vel')return r.nota||'Comprova la categoria, la taxa i si hi ha reincidència. Els punts depenen de si cal permís.';
   for(const [, ,opcions] of temes)for(const [,p,detall] of opcions)if(p.test(text(r)))return detall;
   return r.nota||'Comprova el fet concret, el vehicle, el lloc i les possibles excepcions del precepte.';

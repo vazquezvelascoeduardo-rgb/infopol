@@ -1,3 +1,4 @@
+import { diferencia } from '../lib/guies-sct';
 import { useAuth } from '../lib/auth';
 import { useGuia } from '../lib/useGuia';
 import { clauFet, consell } from '../lib/situacions';
@@ -313,6 +314,7 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
   const color = getLawColor(row.lawId);
   const ctx = [row.sectionTitle, row.subgroup].filter(Boolean).join(' · ');
   const official = pickOfficialConcept(row);
+  const detall=diferencia(row,getCatalegRows());
   const boletinText = buildBoletinText(row);
 
   async function copyText() {
@@ -357,7 +359,17 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
                 <div style={{ marginTop: 3, fontFamily: A.display, fontWeight: 700, fontSize: 15, color: k.ink }}>{at.value}</div>
               </div>; })}
           </div>
-          <p style={{lineHeight:1.5}}><strong>Què cal comprovar? </strong>{consell(row)}</p>
+          {detall?<section style={{display:'grid',gap:9,lineHeight:1.45}}>
+            <Mono color={A.purpleInk}>{detall.bloc}</Mono>
+            <strong>{detall.pregunta}</strong>
+            {detall.avis&&<strong style={{color:A.redInk}}>{detall.avis}</strong>}
+            <Mono color={A.inkMuted}>Si no encaixa, contrasta</Mono>
+            {detall.altres.map(a=><div key={clauFet(a.r)} style={{padding:12,borderRadius:12,border:'1px solid '+A.line}}>
+              <strong style={{color:A.purpleInk}}>{a.r.lawShort} · {a.r.article} · {a.r.concepte}</strong>
+              <div>{a.pregunta}</div>
+              {a.avis&&<strong style={{color:A.redInk}}>{a.avis}</strong>}
+            </div>)}
+          </section>:<p style={{lineHeight:1.5}}><strong>Què cal comprovar? </strong>{consell(row)}</p>}
           <section style={{ borderRadius: 14, padding: 16, background: A.purpleSoft }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
               <Mono size={11} color={A.purpleInk}>Resum orientatiu · comproveu el text oficial</Mono>
