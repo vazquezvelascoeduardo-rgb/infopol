@@ -1,7 +1,7 @@
-import { diferencia } from '../lib/guies-sct';
+import { usePassos } from '../lib/usePassos';
 import { useAuth } from '../lib/auth';
 import { useGuia } from '../lib/useGuia';
-import { clauFet, consell } from '../lib/situacions';
+import { clauFet } from '../lib/situacions';
 // SuperBuscador d'infraccions de Trànsit (rediseny Claude Design 2026).
 // Cerca transversal a TOT el catàleg SCT 2026 (LSV, RGC, RGCond, RGV,
 // Assegurança i Codi Penal) sense canviar de pestanya.
@@ -314,7 +314,7 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
   const color = getLawColor(row.lawId);
   const ctx = [row.sectionTitle, row.subgroup].filter(Boolean).join(' · ');
   const official = pickOfficialConcept(row);
-  const detall=diferencia(row,getCatalegRows());
+
   const boletinText = buildBoletinText(row);
 
   async function copyText() {
@@ -359,17 +359,7 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
                 <div style={{ marginTop: 3, fontFamily: A.display, fontWeight: 700, fontSize: 15, color: k.ink }}>{at.value}</div>
               </div>; })}
           </div>
-          {detall?<section style={{display:'grid',gap:9,lineHeight:1.45}}>
-            <Mono color={A.purpleInk}>{detall.bloc}</Mono>
-            <strong>{detall.pregunta}</strong>
-            {detall.avis&&<strong style={{color:A.redInk}}>{detall.avis}</strong>}
-            <Mono color={A.inkMuted}>Si no encaixa, contrasta</Mono>
-            {detall.altres.map(a=><div key={clauFet(a.r)} style={{padding:12,borderRadius:12,border:'1px solid '+A.line}}>
-              <strong style={{color:A.purpleInk}}>{a.r.lawShort} · {a.r.article} · {a.r.concepte}</strong>
-              <div>{a.pregunta}</div>
-              {a.avis&&<strong style={{color:A.redInk}}>{a.avis}</strong>}
-            </div>)}
-          </section>:<p style={{lineHeight:1.5}}><strong>Què cal comprovar? </strong>{consell(row)}</p>}
+          <Passos key={clauFet(row)} r={row}/>
           <section style={{ borderRadius: 14, padding: 16, background: A.purpleSoft }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
               <Mono size={11} color={A.purpleInk}>Resum orientatiu · comproveu el text oficial</Mono>
@@ -384,4 +374,19 @@ function DetailDrawer({ row, onClose }: { row: CatalegRow | null; onClose: () =>
       </div>
     </div>
   );
+}
+
+function Passos({r}:{r:CatalegRow}){
+ const p=usePassos(r,getCatalegRows());
+ return <section style={{background:A.purpleSoft,borderRadius:16,padding:16,display:'grid',gap:10,lineHeight:1.45}}>
+  <strong aria-live="polite" style={{color:A.purpleInk,fontSize:18}}>{p.titol}</strong>
+  {p.resum&&<small>{p.resum}</small>}
+  <div>{p.text}</div>
+  {p.alerta&&<strong style={{color:A.redInk}}>{p.alerta}</strong>}
+  <div style={{display:'flex',flexWrap:'wrap',gap:7}}>{p.accions.map(a=><button type="button" key={a.nom} onClick={a.fes} style={{color:A.purpleInk,background:'white',border:'1px solid '+A.line,borderRadius:12,padding:'11px 14px',cursor:'pointer',fontWeight:700}}>{a.nom}</button>)}</div>
+  {p.avís&&<div>Sense dades personals. Revisa el missatge abans d’enviar-lo a info@infopol.app. <a href={p.correu}>Obre el correu</a></div>}
+  {p.altres?.map(a=><div key={clauFet(a.r)}><b>{a.r.lawShort} · {a.r.article} · {a.r.concepte}</b><br/>{a.pregunta} {a.avis}</div>)}
+  <small>Fonament jurídic · {p.enllacos.map(e=><a style={{color:A.purpleInk,marginRight:12,display:'inline-block',paddingBlock:6}} key={e.url} href={e.url} target="_blank" rel="noreferrer">{e.nom} ↗</a>)}</small>
+  <small>Catàleg 01/10/2026 · {p.estat}</small>
+ </section>
 }
