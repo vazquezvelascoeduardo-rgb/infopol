@@ -694,14 +694,14 @@ const culturaHistoria: TestTopic = {
     },
     {
       id: 'cult-h-63',
-      text: 'Quina fita històrica es considera que va marcar la fi del sistema feudal a Europa?',
+      text: 'Durant quin esdeveniment històric va proclamar l’Assemblea Nacional francesa l’abolició del règim feudal?',
       options: [
         'El descobriment d\'Amèrica el 1492',
         'La Pau de Westfàlia del 1648',
         'La Revolució Francesa de 1789',
         'La caiguda de l\'Imperi Romà l\'any 476',
       ],
-      correct: 3,
+      correct: 2,
     },
     {
       id: 'cult-h-64',
