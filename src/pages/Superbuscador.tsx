@@ -1,3 +1,4 @@
+import {useCarpetes} from '../lib/carpetes';
 import { usePassos } from '../lib/usePassos';
 import { useAuth } from '../lib/auth';
 import { useGuia } from '../lib/useGuia';
@@ -49,9 +50,10 @@ export default function Superbuscador() {
   function guarda(k:string,dades:string[]){
     try{localStorage.setItem(clau+k,JSON.stringify(dades))}catch{error(true)}
   }
+  const menu=useCarpetes(allRows);
   const preferits=dq==='★ Preferides';
   const base=useMemo(()=>preferits?allRows.filter(r=>preferides.includes(clauFet(r))):dq.length>=2?searchCataleg(dq):[],[dq,allRows,preferides,preferits]);
-  const guia=useGuia(dq,allRows,base);
+  const guia=useGuia(dq||menu.part,allRows,dq?base:menu.files??[]);
   const results=guia.files;
   useEffect(()=>{
     const terme=dq.trim();
@@ -101,9 +103,9 @@ export default function Superbuscador() {
         <span style={{ position: 'absolute', left: 18, top: '50%', transform: 'translateY(-50%)' }}><Ic name="search" size={20} color={A.purple} /></span>
         <input
           type="search"
-          autoFocus
+
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {menu.inici();setQ(e.target.value)}}
           placeholder="Ex.: rodes llises, mòbil a la mà, art. 76.G…"
           style={{ width: '100%', border: `2px solid ${A.purple}`, background: A.card, borderRadius: 18, padding: '16px 44px 16px 50px', fontFamily: A.display, fontWeight: 600, fontSize: 16.5, color: A.ink, outline: 'none', boxShadow: A.shadow, boxSizing: 'border-box' }}
         />
@@ -115,19 +117,19 @@ export default function Superbuscador() {
       </div>
 
       <div id="eines-sct" style={{display:'grid',gap:12,marginBottom:18,scrollMarginTop:90}}>
+        {!q&&menu.tema&&<div style={fila}>{boto('← '+(menu.part?menu.tema:'Tots els temes'),menu.enrere)}{menu.part&&boto('Inici',menu.inici)}<strong>{menu.part||menu.tema}</strong></div>}
         <div style={fila}>
-          {boto('★ Preferides · '+preferides.length,()=>setQ(preferits?'':'★ Preferides'),preferits)}
-          {guia.accions.map(a=>boto(a.nom,a.fes,a.actiu))}
+          {boto('★ Preferides · '+preferides.length,()=>{menu.inici();setQ(preferits?'':'★ Preferides')},preferits)}
+          {(dq||menu.part)&&guia.accions.map(a=>boto(a.nom,a.fes,a.actiu))}
         </div>
         {errorDesat&&<small>Emmagatzematge local no disponible.</small>}
-        {!dq&&recents.length>0&&<div style={fila}><Mono color={A.inkMuted}>Recents</Mono>{recents.map(t=>boto(t,()=>setQ(t)))}{boto('Neteja',()=>{historial([]);guarda('.recents',[])})}</div>}
         {guia.correccio&&<small>Cerca aproximada · {guia.correccio}</small>}
         {guia.respostes.length>0&&<Card pad={16}>
           <div style={{fontWeight:800,fontSize:17,marginBottom:12}}>{guia.pregunta}</div>
           <div style={fila}>{guia.respostes.map(a=>boto(a.nom,a.fes,a.actiu))}</div>
           {guia.pista&&<p style={{marginBottom:0,lineHeight:1.55}}>{guia.pista}</p>}
         </Card>}
-        {guia.comparacio.length>0&&<div style={{display:'flex',gap:10,overflowX:'auto',paddingBottom:6}}>
+        {(dq||menu.part)&&guia.comparacio.length>0&&<div style={{display:'flex',gap:10,overflowX:'auto',paddingBottom:6}}>
           {guia.comparacio.map(c=><article key={clauFet(c.r)} style={{flex:'1 0 210px',padding:16,borderRadius:16,background:A.purpleSoft,color:A.ink,maxWidth:360}}>
             <strong>{c.nom}</strong>
             <div style={{marginTop:10,color:A.purpleInk,fontWeight:700,fontSize:14}}>{c.dades}</div>
@@ -138,7 +140,18 @@ export default function Superbuscador() {
           </article>)}
         </div>}
       </div>
-      {q.length === 0 && <EmptyState onPick={setQ} />}
+      {!q&&!menu.part&&<>
+        <h2 style={{fontFamily:A.display,fontSize:21,color:A.ink}}>{menu.tema?'Què ha passat?':'Què has vist?'}</h2>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, '+(menu.tema?260:155)+'px),1fr))',gap:12,marginBottom:24}}>
+          {menu.opcions.map(o=><button key={o.nom} onClick={()=>{o.tria();document.getElementById('eines-sct')?.scrollIntoView({block:'start'})}}
+            style={{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:9,padding:16,borderRadius:18,background:A.card,border:'1px solid '+A.line,boxShadow:A.shadow,textAlign:'left',cursor:'pointer',color:A.ink,fontFamily:A.sans}}>
+            {!menu.tema&&<span aria-hidden style={{fontSize:26}}>{o.nom.split(' ')[0]}</span>}
+            <strong style={{fontSize:16,lineHeight:1.28}}>{menu.tema?o.nom:o.nom.slice(o.nom.indexOf(' ')+1)}</strong>
+            <span style={{color:A.purpleInk,marginTop:'auto',fontSize:13}}>{o.total} {o.total===1?'fitxa':'fitxes'} ›</span>
+          </button>)}
+        </div>
+        {!menu.tema&&recents.length>0&&<div style={fila}><Mono color={A.inkMuted}>Recents</Mono>{recents.map(t=>boto(t,()=>setQ(t)))}{boto('Neteja',()=>{historial([]);guarda('.recents',[])})}</div>}
+      </>}
       {q.length > 0 && q.length < 2 && (
         <p style={{ fontFamily: A.sans, fontSize: 14, color: A.inkMuted, fontStyle: 'italic' }}>Escriu almenys 2 caràcters…</p>
       )}
@@ -165,22 +178,6 @@ export default function Superbuscador() {
 
       <DetailDrawer row={selected} onClose={() => setSelected(null)} />
     </div>
-  );
-}
-
-function EmptyState({ onPick }: { onPick: (q: string) => void }) {
-  const tips = ['mòbil', 'alcohol', 'sense permís', 'velocitat', 'assegurança', 'cinturó'];
-  return (
-    <Card pad={28} style={{ textAlign: 'center', borderStyle: 'dashed', background: A.bgSoft }}>
-      <div style={{ width: 52, height: 52, borderRadius: 14, background: A.purpleSoft, display: 'grid', placeItems: 'center', margin: '0 auto 14px' }}><Ic name="bolt" size={26} color={A.purple} /></div>
-      <p style={{ fontFamily: A.display, fontWeight: 700, fontSize: 16, color: A.ink, margin: '0 0 6px' }}>Comença a escriure per cercar</p>
-      <p style={{ fontFamily: A.sans, fontSize: 13.5, color: A.inkMuted, margin: '0 0 16px' }}>Busca per concepte, article (14.1), multa (500) o punts.</p>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
-        {tips.map((tp) => (
-          <button key={tp} onClick={() => onPick(tp)} style={{ cursor: 'pointer', border: `1px solid ${A.line2}`, background: A.card, color: A.inkSoft, fontFamily: A.sans, fontWeight: 600, fontSize: 13, padding: '7px 14px', borderRadius: 999 }}>{tp}</button>
-        ))}
-      </div>
-    </Card>
   );
 }
 

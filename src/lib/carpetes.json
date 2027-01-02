@@ -1,0 +1,1036 @@
+{
+  "defs": [
+    {
+      "nom": "🅿️ Ha aparcat malament",
+      "parts": [
+        {
+          "titol": "Davant d’un gual",
+          "claus": [
+            "gual"
+          ]
+        },
+        {
+          "titol": "En doble fila",
+          "claus": [
+            "doble"
+          ]
+        },
+        {
+          "titol": "Vorera o pas de vianants",
+          "claus": [
+            "vorera"
+          ]
+        },
+        {
+          "titol": "Plaça reservada, bus o càrrega i descàrrega",
+          "claus": [
+            "reserva"
+          ]
+        },
+        {
+          "titol": "Zona de pagament o senyal de prohibició",
+          "claus": [
+            "Estacionament regulat",
+            "Restriccions d’estacionament"
+          ]
+        },
+        {
+          "titol": "On ha parat?",
+          "claus": [
+            "Parada prohibida"
+          ]
+        },
+        {
+          "titol": "On ha aparcat?",
+          "claus": [
+            "Estacionament prohibit"
+          ]
+        },
+        {
+          "titol": "Com ha deixat el vehicle?",
+          "claus": [
+            "Posició d’aturada"
+          ]
+        },
+        {
+          "titol": "Autocaravanes",
+          "claus": [
+            "Autocaravanes"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🪪 Carnet de conduir",
+      "parts": [
+        {
+          "titol": "No té carnet o no el porta",
+          "claus": [
+            "carnet"
+          ]
+        },
+        {
+          "titol": "El carnet no serveix per a aquest vehicle",
+          "claus": [
+            "classe"
+          ]
+        },
+        {
+          "titol": "Caducat, estranger o altres problemes",
+          "claus": [
+            "Autorització del conductor"
+          ]
+        },
+        {
+          "titol": "Sense punts o retirat pel jutge",
+          "claus": [
+            "Suspensió cautelar",
+            "cp384",
+            "punts"
+          ]
+        },
+        {
+          "titol": "Autoescoles",
+          "claus": [
+            "Autoescoles"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "📱 Mòbil i distraccions",
+      "parts": [
+        {
+          "titol": "Telèfon, pantalla o auriculars",
+          "claus": [
+            "Dispositius electrònics"
+          ]
+        },
+        {
+          "titol": "No està atent o no controla el vehicle",
+          "claus": [
+            "Atenció i control"
+          ]
+        },
+        {
+          "titol": "No hi veu bé pels vidres",
+          "claus": [
+            "Vidres i visibilitat"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🍷 Alcohol i drogues",
+      "parts": [
+        {
+          "titol": "Ha begut",
+          "claus": [
+            "Alcoholèmia",
+            "alcohol",
+            "begut"
+          ]
+        },
+        {
+          "titol": "Drogues o signes de consum",
+          "claus": [
+            "drogaAdm",
+            "droga",
+            "Drogues i alcohol"
+          ]
+        },
+        {
+          "titol": "No vol fer la prova",
+          "claus": [
+            "Negativa a les proves",
+            "cp383"
+          ]
+        },
+        {
+          "titol": "Proves i mostres mèdiques",
+          "claus": [
+            "Mostres sanitàries"
+          ]
+        },
+        {
+          "titol": "Taxes i reincidència",
+          "claus": [
+            "taxa"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🚘 ITV, assegurança i papers",
+      "parts": [
+        {
+          "titol": "ITV caducada, negativa o desfavorable",
+          "claus": [
+            "Inspecció tècnica"
+          ]
+        },
+        {
+          "titol": "No té assegurança",
+          "claus": [
+            "Assegurança obligatòria"
+          ]
+        },
+        {
+          "titol": "Assegurança segons el permís",
+          "claus": [
+            "classes"
+          ]
+        },
+        {
+          "titol": "Permís de circulació i baixa",
+          "claus": [
+            "Autorització del vehicle",
+            "Identificació i circulació"
+          ]
+        },
+        {
+          "titol": "Matrícula o plaques temporals",
+          "claus": [
+            "Matrícules i permisos temporals",
+            "placa"
+          ]
+        },
+        {
+          "titol": "Canvi de titular o de dades",
+          "claus": [
+            "Canvis registrals"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🚀 Va massa ràpid",
+      "parts": [
+        {
+          "titol": "Límit de 20 km/h",
+          "claus": [
+            "limit20"
+          ]
+        },
+        {
+          "titol": "Límit de 30 km/h",
+          "claus": [
+            "limit30"
+          ]
+        },
+        {
+          "titol": "Límit de 40 km/h",
+          "claus": [
+            "limit40"
+          ]
+        },
+        {
+          "titol": "Límit de 50 km/h",
+          "claus": [
+            "limit50"
+          ]
+        },
+        {
+          "titol": "Límit de 60 km/h",
+          "claus": [
+            "limit60"
+          ]
+        },
+        {
+          "titol": "Límit de 70 km/h",
+          "claus": [
+            "limit70"
+          ]
+        },
+        {
+          "titol": "Límit de 80 km/h",
+          "claus": [
+            "limit80"
+          ]
+        },
+        {
+          "titol": "Límit de 90 km/h",
+          "claus": [
+            "limit90"
+          ]
+        },
+        {
+          "titol": "Límit de 100 km/h",
+          "claus": [
+            "limit100"
+          ]
+        },
+        {
+          "titol": "Límit de 110 km/h",
+          "claus": [
+            "limit110"
+          ]
+        },
+        {
+          "titol": "Límit de 120 km/h",
+          "claus": [
+            "limit120"
+          ]
+        },
+        {
+          "titol": "Límit de 130 km/h",
+          "claus": [
+            "limit130"
+          ]
+        },
+        {
+          "titol": "Velocitat al carrer o en carretera",
+          "claus": [
+            "Velocitat i condicions",
+            "Límits urbans",
+            "Límits específics",
+            "rapid"
+          ]
+        },
+        {
+          "titol": "Frena de cop o va massa a prop",
+          "claus": [
+            "Frenada i distància"
+          ]
+        },
+        {
+          "titol": "Curses, radars i detectors",
+          "claus": [
+            "Proves i curses",
+            "Peatges i dispositius"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🛴 Patinets i bicicletes",
+      "parts": [
+        {
+          "titol": "Bicicleta a la vorera o al carril bici",
+          "claus": [
+            "Vorera i bicicletes"
+          ]
+        },
+        {
+          "titol": "Patinet, edat i maniobres",
+          "claus": [
+            "Patins i VMP"
+          ]
+        },
+        {
+          "titol": "Patinet per una via prohibida",
+          "claus": [
+            "vmp"
+          ]
+        },
+        {
+          "titol": "Casc, llums i protecció",
+          "claus": [
+            "Protecció de ciclistes i VMP",
+            "llumVmp"
+          ]
+        },
+        {
+          "titol": "Porta algú o alguna cosa",
+          "claus": [
+            "Transport en cicle",
+            "passVmp"
+          ]
+        },
+        {
+          "titol": "Registre, certificat i característiques",
+          "claus": [
+            "Condicions tècniques del VMP",
+            "Registre del VMP"
+          ]
+        },
+        {
+          "titol": "Mòbil, drogues o alcohol",
+          "claus": [
+            "petit"
+          ]
+        },
+        {
+          "titol": "Prioritat i avançaments",
+          "claus": [
+            "Prioritat ciclista",
+            "Avançament d’usuaris vulnerables"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🪖 Casc, cinturó i infants",
+      "parts": [
+        {
+          "titol": "No porta el cinturó o la cadireta",
+          "claus": [
+            "Cinturó i retenció infantil"
+          ]
+        },
+        {
+          "titol": "Moto sense casc, guants o protecció",
+          "claus": [
+            "Protecció de motociclistes",
+            "casc"
+          ]
+        },
+        {
+          "titol": "Casc de bici o patinet",
+          "claus": [
+            "Protecció de ciclistes i VMP"
+          ]
+        },
+        {
+          "titol": "Passatger a la moto",
+          "claus": [
+            "Moto i passatger"
+          ]
+        },
+        {
+          "titol": "Armilla o descans",
+          "claus": [
+            "Armilles i descans"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🚦 Senyals i semàfors",
+      "parts": [
+        {
+          "titol": "Semàfor vermell o altres llums",
+          "claus": [
+            "Semàfors generals",
+            "Semàfors específics"
+          ]
+        },
+        {
+          "titol": "Stop o cediu el pas",
+          "claus": [
+            "Prioritat vertical",
+            "Prioritat pintada"
+          ]
+        },
+        {
+          "titol": "No obeeix un agent",
+          "claus": [
+            "Ordres i restriccions",
+            "Agents i abalisament"
+          ]
+        },
+        {
+          "titol": "Entrada prohibida o restringida",
+          "claus": [
+            "Prohibició d’accés",
+            "Límits de pas"
+          ]
+        },
+        {
+          "titol": "Gir, direcció o pas obligatori",
+          "claus": [
+            "Prohibicions de maniobra",
+            "Direccions obligatòries",
+            "Vies obligatòries"
+          ]
+        },
+        {
+          "titol": "Línies i marques a terra",
+          "claus": [
+            "Marques blanques",
+            "Marques de reserva"
+          ]
+        },
+        {
+          "titol": "Cartells i obres",
+          "claus": [
+            "Obres i senyals",
+            "Equipament i itinerari",
+            "Senyals d’indicació"
+          ]
+        },
+        {
+          "titol": "Senyal d’aparcament",
+          "claus": [
+            "Restriccions d’estacionament"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "↔️ Carrils, girs i avançaments",
+      "parts": [
+        {
+          "titol": "Va contra direcció",
+          "claus": [
+            "Posició en doble sentit",
+            "Sentit de circulació"
+          ]
+        },
+        {
+          "titol": "Va pel carril que no toca",
+          "claus": [
+            "Carrils i voral"
+          ]
+        },
+        {
+          "titol": "Va pel voral",
+          "claus": [
+            "Usuaris del voral"
+          ]
+        },
+        {
+          "titol": "Carril bus, VAO o especial",
+          "claus": [
+            "Carril VAO",
+            "Carrils especials",
+            "Carrils reservats"
+          ]
+        },
+        {
+          "titol": "Accés, talls i restriccions",
+          "claus": [
+            "Accés a vies",
+            "Restriccions temporals"
+          ]
+        },
+        {
+          "titol": "S’incorpora o gira",
+          "claus": [
+            "Incorporacions",
+            "Canvis de direcció",
+            "Canvi de sentit"
+          ]
+        },
+        {
+          "titol": "Marxa enrere",
+          "claus": [
+            "Marxa enrere"
+          ]
+        },
+        {
+          "titol": "Avança malament",
+          "claus": [
+            "Avançament per la dreta",
+            "Inici de l’avançament",
+            "Execució de l’avançament",
+            "Vehicle avançat"
+          ]
+        },
+        {
+          "titol": "Avança on no pot",
+          "claus": [
+            "Avançament prohibit",
+            "Vehicles aturats i obstacles"
+          ]
+        },
+        {
+          "titol": "Avança ciclistes o vianants",
+          "claus": [
+            "Avançament d’usuaris vulnerables"
+          ]
+        },
+        {
+          "titol": "Túnels i passos a nivell",
+          "claus": [
+            "Passos a nivell i túnels"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🚶 Qui té preferència?",
+      "parts": [
+        {
+          "titol": "Cruïlles, obres i passos estrets",
+          "claus": [
+            "Prioritat a la cruïlla",
+            "Estretalls i obres"
+          ]
+        },
+        {
+          "titol": "Bicicletes o vianants",
+          "claus": [
+            "Prioritat ciclista",
+            "Prioritat de vianants"
+          ]
+        },
+        {
+          "titol": "Animals",
+          "claus": [
+            "Prioritat d’animals",
+            "Animals a la via"
+          ]
+        },
+        {
+          "titol": "Ambulàncies o emergències",
+          "claus": [
+            "Serveis urgents",
+            "Llums especials"
+          ]
+        },
+        {
+          "titol": "Persones a peu o a l’autopista",
+          "claus": [
+            "Vianants a la via",
+            "Persones en autopista"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "💡 Llums, rodes i avaries",
+      "parts": [
+        {
+          "titol": "Llums apagats o mal utilitzats",
+          "claus": [
+            "Llums en circulació",
+            "Llums amb vehicle aturat",
+            "Boira i visibilitat"
+          ]
+        },
+        {
+          "titol": "Intermitents i avisos",
+          "claus": [
+            "Avisos de maniobra",
+            "roda"
+          ]
+        },
+        {
+          "titol": "Rodes, frens i altres peces",
+          "claus": [
+            "Components tècnics"
+          ]
+        },
+        {
+          "titol": "Equipament obligatori",
+          "claus": [
+            "Equipament del vehicle"
+          ]
+        },
+        {
+          "titol": "Soroll, fum o combustible",
+          "claus": [
+            "Soroll i emissions",
+            "Motor i combustible"
+          ]
+        },
+        {
+          "titol": "Vidres i visibilitat",
+          "claus": [
+            "Vidres i visibilitat"
+          ]
+        },
+        {
+          "titol": "Vehicle avariat",
+          "claus": [
+            "Avaria i retirada"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "📦 Passatgers i càrrega",
+      "parts": [
+        {
+          "titol": "Massa persones o pes",
+          "claus": [
+            "Ocupants i massa"
+          ]
+        },
+        {
+          "titol": "Portes i passatgers",
+          "claus": [
+            "Portes i ocupants",
+            "Moto i passatger"
+          ]
+        },
+        {
+          "titol": "Càrrega mal lligada o que cau",
+          "claus": [
+            "Vehicle i càrrega",
+            "Subjecció de la càrrega"
+          ]
+        },
+        {
+          "titol": "Sobresurt o és massa gran",
+          "claus": [
+            "Dimensions del transport",
+            "Càrrega sortint"
+          ]
+        },
+        {
+          "titol": "Mercaderies perilloses",
+          "claus": [
+            "Mercaderies perilloses"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🚨 Accident o conducció perillosa",
+      "parts": [
+        {
+          "titol": "Accident, fugida o falta d’auxili",
+          "claus": [
+            "Accident i auxili",
+            "auxili"
+          ]
+        },
+        {
+          "titol": "Ferits o morts",
+          "claus": [
+            "lesions"
+          ]
+        },
+        {
+          "titol": "Conducció temerària o negligent",
+          "claus": [
+            "Conducta a la via",
+            "temerari"
+          ]
+        },
+        {
+          "titol": "Obstacles i objectes a la via",
+          "claus": [
+            "Objectes i obstacles",
+            "perill"
+          ]
+        },
+        {
+          "titol": "Emergència en túnel o pas a nivell",
+          "claus": [
+            "Emergències al pas",
+            "Emergències en túnel"
+          ]
+        },
+        {
+          "titol": "Retirada del vehicle",
+          "claus": [
+            "Avaria i retirada"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "🛣️ Via pública i altres usos",
+      "parts": [
+        {
+          "titol": "Danys, riscos i vigilància",
+          "claus": [
+            "Entorn i vigilància"
+          ]
+        },
+        {
+          "titol": "Peatges i dispositius",
+          "claus": [
+            "Peatges i dispositius"
+          ]
+        },
+        {
+          "titol": "Obres, serveis i instal·lacions",
+          "claus": [
+            "Instal·lacions i serveis",
+            "Obres i senyals"
+          ]
+        },
+        {
+          "titol": "Objectes a la via",
+          "claus": [
+            "Objectes i obstacles"
+          ]
+        },
+        {
+          "titol": "Soroll i contaminació",
+          "claus": [
+            "Soroll i emissions",
+            "ambient"
+          ]
+        }
+      ]
+    },
+    {
+      "nom": "⚖️ Possibles delictes",
+      "parts": [
+        {
+          "titol": "Alcohol, drogues o negativa",
+          "claus": [
+            "alcohol",
+            "droga",
+            "cp383"
+          ]
+        },
+        {
+          "titol": "Velocitat i conducció perillosa",
+          "claus": [
+            "rapid",
+            "temerari"
+          ]
+        },
+        {
+          "titol": "Sense carnet, punts o amb prohibició",
+          "claus": [
+            "cp384"
+          ]
+        },
+        {
+          "titol": "Accident, fugida o falta d’auxili",
+          "claus": [
+            "auxili"
+          ]
+        },
+        {
+          "titol": "Ferits o morts",
+          "claus": [
+            "lesions"
+          ]
+        },
+        {
+          "titol": "Perill greu a la via",
+          "claus": [
+            "perill"
+          ]
+        }
+      ]
+    }
+  ],
+  "extra": {
+    "lsv|13.6|Emetre o portar a terme senyals de forma encaminada a eludir la vigilància dels agents de trànsit": "Entorn i vigilància",
+    "lsv|14.1|Conduir amb presència de drogues a l'organisme": "Drogues i alcohol",
+    "lsv|14.1|Conduir bicicleta/VMP amb presència de drogues (sense pèrdua de punts)": "Drogues i alcohol",
+    "lsv|14.1|Conduir amb taxa d'alcohol > 0 g/l (menors i novells) — veure barem": "Drogues i alcohol",
+    "lsv|14.2|No sotmetre's a les proves de detecció de drogues (conductor implicat en accident)": "Negativa a les proves",
+    "lsv|14.2|No sotmetre's a les proves de detecció de drogues (conductor denunciat per infracció)": "Negativa a les proves",
+    "lsv|14.2|No sotmetre's a les proves de detecció de drogues (conductor requerit en control preventiu)": "Negativa a les proves",
+    "lsv|14.2|No sotmetre's a les proves de detecció alcohòlica (usuari que ha comès una infracció)": "Negativa a les proves",
+    "lsv|75.B|Incomplir l'obligació de pagar el peatge, taxa o preu públic exigible": "Peatges i dispositius",
+    "lsv|76.G|Utilitzar, mantenint-lo amb la mà, telèfon mòbil mentre es condueix": "Dispositius electrònics",
+    "lsv|76.G|Utilitzar telèfon mòbil ajustat entre el casc i el cap mentre es condueix": "Dispositius electrònics",
+    "lsv|76.J|No respectar senyals o ordres de l'autoritat encarregada del trànsit": "Ordres i restriccions",
+    "lsv|76.P|No verificar que les plaques matrícula no presentin obstacles que dificultin la lectura": "Matrícules i permisos temporals",
+    "lsv|76.Z3|Circular per via subjecta a restriccions per contaminació o zones de baixes emissions": "Ordres i restriccions",
+    "lsv|77.B|Circular amb vehicle amb la càrrega caiguda a la via creant greu perill": "Vehicle i càrrega",
+    "lsv|77.H|Conduir vehicle amb inhibidors de radars/cinemòmetres per interferir vigilància": "Peatges i dispositius",
+    "lsv|77.L|Circular amb vehicle incomplint condicions de l'autorització administrativa": "Vehicle i càrrega",
+    "lsv|77.LL|Circular amb vehicle que incompleix condicions tècniques que afecten greument la seguretat viària": "Vehicle i càrrega",
+    "lsv|77.M|Col·laborar en elements que alteren el tacògraf o limitador de velocitat": "Vehicle i càrrega",
+    "lsv|77.N|Realitzar a la via obres sense l'autorització corresponent": "Instal·lacions i serveis",
+    "lsv|77.P|Instal·lar inhibidor de radar/cinemòmetre per eludir sistemes de vigilància": "Peatges i dispositius",
+    "lsv|77.V|Incomplir normes en matèria d'auxili a les vies públiques": "Instal·lacions i serveis",
+    "lsv|77.W|Incomplir les normes d'ús dels alcoholímetres antiengegada": "Instal·lacions i serveis",
+    "rgc|12.1|Circular , el passatger d’una motocicleta, sense dur una cama a cada costat de la motocicleta ni amb els peus recolzats als reposapeus laterals": "Moto i passatger",
+    "rgc|12.1|Circular, el passatger d’una motocicleta, a l’entremig del conductor i el manillar": "Moto i passatger",
+    "rgc|12.1|Circular, el passatger d’un ciclomotor, sense dur una cama a cada costat del ciclomotor ni amb els peus recolzats als reposapeus laterals": "Moto i passatger",
+    "rgc|12.1|Circular, el passatger d’un ciclomotor, a l’entremig del conductor i el manillar": "Moto i passatger",
+    "rgc|12.1|Transportar en una motocicleta, un passatger menor de 12 anys": "Moto i passatger",
+    "rgc|12.1|Transportar en un ciclomotor un passatger menor de 12 anys": "Moto i passatger",
+    "rgc|12.3|Arrossegar, el vehicle ressenyat, un remolc o un semiremolc incomplint les condicions establertes reglamentàriament": "Moto i passatger",
+    "rgc|18.2|Conduir utilitzant cascos d’àudio connectats a un aparell receptor o reproductor de so que disminueixen l’atenció permanent a la conducció": "Dispositius electrònics",
+    "rgc|18.2|Conduir una bicicleta/vehicle de mobilitat personal utilitzant auriculars connectats a un aparell receptor o reproductor de so que disminueixen l’atenció permanent a la conducció": "Dispositius electrònics",
+    "rgc|18.2|Conduir utilitzant auriculars connectats a un aparell receptor o reproductor de so que disminueixen l’atenció permanent a la conducció": "Dispositius electrònics",
+    "rgc|31.1|Circular fora de poblat per un carril diferent del que hi ha més a la dreta entorpint la circulació d’altres vehicles que el segueixen, en una calçada amb més d’un carril per al mateix sentit de la marxa": "Carrils i voral",
+    "rgc|31.1|Circular fora de poblat pel voral sense causa o raó d’emergència": "Carrils i voral",
+    "rgc|31.2|Circular fora de poblat, amb un camió de MMA superior a 3500 Kg, en una calçada de tres o més carrils en el sentit de la marxa, per un carril diferent dels dos situats més a la dreta.": "Carrils i voral",
+    "rgc|31.2|Circular fora de poblat, amb un vehicle especial que no està obligat a circular pel voral, en una calçada de tres o més carrils en el sentit de la marxa, per un carril diferent dels dos situats més a la dreta.": "Carrils i voral",
+    "rgc|31.2|Circular fora de poblat, amb un conjunt de vehicles de més de 7 metres de longitud, en una calçada de tres o més carrils en el sentit de la marxa, per un carril diferent dels dos situats més a la dreta.": "Carrils i voral",
+    "rgc|31.2|Circular fora de poblat, amb un camió de MMA superior a 3500 Kg, en una calçada de tres o més carrils en el sentit de la marxa, per un carril diferent dels dos situats més a la dreta, de manera que es dificulta la marxa d’un altre vehicle que el segueix": "Carrils i voral",
+    "rgc|31.2|Circular fora de poblat, amb un vehicle especial que no està obligat a circular pel voral, en una calçada de tres o més carrils en el sentit de la marxa, per un carril diferent dels dos situats més a la dreta, de manera que es dificulta la marxa d’un altre vehicle que el segueix.": "Carrils i voral",
+    "rgc|31.2|Circular fora de poblat, amb un conjunt de vehicles de més de 7 metres de longitud, en una calçada de tres o més carrils en el sentit de la marxa, per un carril diferent dels dos situats més a la dreta, de manera que es dificulta la marxa d’un altre vehicle que el segueix": "Carrils i voral",
+    "rgc|32.1|No vorejar-se o moure’s per deixar un espai lliure que permeti el pas de vehicles prioritaris, amb motiu d’una retenció en una autopista o autovia.": "Carrils i voral",
+    "rgc|32.2|Circular en condicions de neu, per autopista o autovia, incomplint l’establert reglamentàriament per deixar un carril d’emergència": "Carrils i voral",
+    "rgc|36.1|No circular, el conductor d’una bicicleta, pel voral en una autovia": "Carril VAO",
+    "rgc|36.3|Posar en risc, el conductor d’una motocicleta, als conductors obligats a circular pel voral o no abandonar-lo si és necessari.": "Usuaris del voral",
+    "rgc|36.4|Utilitzar el voral per accedir a realitzar un servei d’urgència o de manteniment de les infraestructures o instal·lacions, en condicions diferents de les establertes reglamentàriament.": "Usuaris del voral",
+    "rgc|36.5|Efectuar un avançament, amb un vehicle que ha de circular pel voral o la part imprescindible de la calçada, a un altre vehicle excedint els 15 segons o efectuant un recorregut superior a 200 metres": "Usuaris del voral",
+    "rgc|38.4|Circular amb un vehicle de mobilitat personal per un lloc prohibit.": "Accés a vies",
+    "rgc|48.1|Circular un autobús a una velocitat superior a 80 Km/h en el que viatgin passatgers dempeus o no estigui dotat de cinturons de seguretat en tot tipus de vies interurbanes.": "Límits específics",
+    "rgc|64|No respectar la prioritat de pas dels conductors, respecte dels vianants i animals, sempre que les trajectòries es tallin.": "Prioritat ciclista",
+    "rgc|65.1-A|No respectar la prioritat de pas dels vianants, amb risc per a aquests, en un pas degudament senyalitzat, en una vorera i en les demés zones de vianants.": "Prioritat de vianants",
+    "rgc|65.1-A|No respectar la prioritat de pas dels vianants, en un pas degudament senyalitzat, en una vorera i en les demés zones de vianants.": "Prioritat d’animals",
+    "rgc|65.2|Travessar amb un vehicle una zona de vianants per zones habilitades a l’efecte, sense deixar passar els vianants que hi circulen": "Prioritat d’animals",
+    "rgc|85.4|Avançar, a vianants, animals, vehicles de tracció animal, ciclomotors, VMP, sense ocupar part o la totalitat del carril contigu o contrari de la calçada, o sense guardar una amplada de seguretat d’almenys 1.5 metres.": "Avançament d’usuaris vulnerables",
+    "rgc|85.4|Avançar, a vianants, animals, vehicles de tracció animal, ciclomotors, VMP, en el cas que la calçada compti amb més d’un carril per sentit, sense canviar completament de carril": "Avançament d’usuaris vulnerables",
+    "rgc|85.4|No reduir la velocitat en un avançament, fora de poblat, a vianants, animals, vehicles de tracció animal, ciclomotors, VMP, cicles o conjunts de ciclistes, en almenys 20 Km/h respecte el límit existent a la via.": "Avançament d’usuaris vulnerables",
+    "rgc|85.4|Avançar, fora de poblat, a un ciclista o conjunt d’ells, no guardant una amplada de seguretat d’almenys 1.5 metres": "Avançament d’usuaris vulnerables",
+    "rgc|85.4|Avançar, fora de poblat, a un ciclista o conjunt d’ells, sense canviar per complert de carril, en una calçada amb més d’un carril per sentit.": "Avançament d’usuaris vulnerables",
+    "rgc|85.4|Efectuar un avançament de manera que s’entorpeix o es posa en perill a ciclistes que circulen en sentit contrari.": "Avançament d’usuaris vulnerables",
+    "rgc|88.1|Superar un vehicle immobilitzat que ocupi part o la totalitat de la calçada en el mateix sentit de la marxa, sense mantenir una distància de seguretat d’almenys 1.5 metres i sense reduir la velocitat d’almenys en 20 Km/h respecte el límit existent a la via.": "Vehicles aturats i obstacles",
+    "rgc|88.2|Superar un vehicle immobilitzat per causes alienes al trànsit de manera que s’ocupa el carril esquerre de la calçada, en un tram on està prohibit avançar i s’ocasiona perill.": "Vehicles aturats i obstacles",
+    "rgc|92.4.a|Estacionar una autocaravana estenent elements propis que desbordin el perímetre del vehicle, considerant com a tal la projecció en planta del mateix.": "Autocaravanes",
+    "rgc|92.4.b|Estacionar una autocaravana descansant exclusivament sobre els pneumàtics, sense fer ús de falques o cunyes de seguretat.": "Autocaravanes",
+    "rgc|92.4.c|Estacionar una autocaravana abocant fluids procedents de l’habitatge.": "Autocaravanes",
+    "rgc|118.1|No utilitzar guants de protecció homologats, el conductor d’una motocicleta, d’una motocicleta amb sidecar, d’un vehicle de tres rodes o quadricicle, d’un ciclomotor o d’un vehicle especial de tipus quad, en via interurbana.": "Protecció de motociclistes",
+    "rgc|118.1|No utilitzar guants de protecció homologats, el passatger d’una motocicleta, d’una motocicleta amb sidecar, d’un vehicle de tres rodes o quadricicle, d’un ciclomotor o d’un vehicle especial de tipus quad, en via interurbana.": "Protecció de motociclistes",
+    "rgc|118.1|No utilitzar calçat tancat, el conductor d’una motocicleta, d’una motocicleta amb sidecar, d’un vehicle de tres rodes o quadricicle, d’un ciclomotor o d’un vehicle especial de tipus quad, en tot tipus de vies": "Protecció de motociclistes",
+    "rgc|118.1|No utilitzar calçat tancat, el passatger d’una motocicleta, d’una motocicleta amb sidecar, d’un vehicle de tres rodes o quadricicle, d’un ciclomotor o d’un vehicle especial de tipus quad, en tot tipus de vies.": "Protecció de motociclistes",
+    "rgc|118.2|No utilitzar, o utilitzar inadequadament cordat, el conductor i ocupants de bicicletes i cicles, el casc de protecció homologat o certificat, en vies interurbanes.": "Protecció de motociclistes",
+    "rgc|118.2|No utilitzar, o utilitzar inadequadament cordat, el conductor i els ocupants de bicicletes i cicles menors de 16 anys, el casc de protecció homologat o certificat, en tot tipus de vies": "Protecció de motociclistes",
+    "rgc|118.2|No utilitzar, o utilitzar inadequadament cordat, el conductor que circula en bicicletes i cicles desenvolupant la seva activitat a professional, el casc de protecció homologat o certificat, en vies urbanes i travessies.": "Protecció de motociclistes",
+    "rgc|118.2|No utilitzar els conductors de bicicletes que circulin entre el vespre i la sortida del sol, o en condicions meteorològiques o ambientals que disminueixin sensiblement la visibilitat, un element lluminós o retroreflectant visibles a una distància mínima de 150 metres.": "Protecció de ciclistes i VMP",
+    "rgc|118.3|No utilitzar, o utilitzar inadequadament cordat, el conductor d’un VMP, el casc de protecció homologat o certificat.": "Protecció de ciclistes i VMP",
+    "rgc|118.3|No utilitzar els conductors d’un vehicle de mobilitat personal que circulin entre el vespre i la sortida del sol, o en condicions meteorològiques que disminueixin sensiblement la visibilitat, un element lluminós o retroreflectant visible a una distància mínima de 150 metres": "Protecció de ciclistes i VMP",
+    "rgc|118.4|No utilitzar, o utilitzar inadequadament, el conductor del vehicle ressenyat que esta fora del vehicle i ocupa la calçada o el voral de la via, una armilla reflectant d’alta visibilitat.": "Protecció de ciclistes i VMP",
+    "rgc|118.4|No utilitzar, el personal auxiliar del vehicle ressenyat que està fora del vehicle i ocupa la calçada o el voral de la via, una armilla reflectant d’alta visibilitat.": "Protecció de ciclistes i VMP",
+    "rgc|118.4|No utilitzar, el conductor del vehicle ressenyat que desenvolupa la seva activitat professional, una armilla reflectant d’alta visibilitat, en tot tipus de vies.": "Protecció de ciclistes i VMP",
+    "rgc|122.1|No circular, un vianant, pel voral esquerra o, quan no sigui possible, per la calçada, quan no existeixi una zona de vianants practicable.": "Vianants a la via",
+    "rgc|122.2-A|No circular per la dreta un vianant que empeny o arrossega un cicle, un ciclomotor de dues rodes, un vehicle de mobilitat personal ( VMP) o un vehicle de característiques similars.": "Vianants a la via",
+    "rgc|122.2-B|No circular per la dreta un grup de vianants dirigit per una persona.": "Vianants a la via",
+    "rgc|122.2-C|Circular per la dreta, un vianant, sense raons de seguretat que ho justifiquin.": "Vianants a la via",
+    "rgc|122.3|Transitar els vianants pel voral o per la calçada, sense les degudes precaucions, de manera que s’entorpeix la circulació i sense marxar l’un darrera de l’altre.": "Vianants a la via",
+    "rgc|122.4|Quedar-se detingut, un vianant, a la calçada o al voral quan hi ha un refugi, una zona de vianants o un altre espai adequat.": "Vianants a la via",
+    "rgc|122.5|No deixar lliure la calçada o sense allunyar-se de la zona de circulació de vehicles, un vianant, en advertir els senyals òptics i acústics de vehicles prioritaris.": "Vianants a la via",
+    "rgc|123.1|Transitar un vianant per la calçada o voral en via interurbana, entre el vespre i l’alba o en condicions que disminueixin sensiblement la visibilitat, sense fer ús d’un element lluminós o retroreflector, visible com a mínim a 150 metres de distància pels conductors que s’aproximen.": "Vianants a la via",
+    "rgc|124.4|Travessar una plaça o una glorieta, un vianant per la calçada, sense vorejar-la, existint un pas per a vianants habilitat.": "Vianants a la via",
+    "rgc|125.2|Transitar, l’ocupant o treballador d’un vehicle en servei d’urgència, de manteniment i conservació de carreteres, d’auxili o especial, per una autopista o autovia, sense adoptar les mesures oportunes per no comprometre la seguretat de tots els usuaris.": "Persones en autopista",
+    "rgc|152.1|Circular, amb el vehicle ressenyat, per la vorera.": "Vorera i bicicletes",
+    "rgc|152.2|Circular, el vianant, pel voral o per la calçada existint zona de vianants transitable.": "Vorera i bicicletes",
+    "rgc|153.1|Circular, la bicicleta, per la calçada existint carril bici o via específica d’ús preferent.": "Vorera i bicicletes",
+    "rgc|153.2|Circular, el ciclista, per la vorera.": "Vorera i bicicletes",
+    "rgc|153.3|No circular, el ciclista pel carril dret en una via que disposa d’almenys dos carrils de circulació per sentit.": "Vorera i bicicletes",
+    "rgc|153.4|No deixar, el conductor d’un vehicle a motor, una separació mínima de 5 metres amb els ciclistes que el precedeixen en el mateix carril.": "Vorera i bicicletes",
+    "rgc|153.4|Posar en perill, el conductor d’un vehicle a motor, a un ciclista en un avançament.": "Vorera i bicicletes",
+    "rgc|154.1|Transportar càrrega o passatgers en vies urbanes i interurbanes, en una bicicleta o demés cicles, quan el conductor és menor d’edat.": "Transport en cicle",
+    "rgc|154.2|Transportar, un menor de més de 22 Kg en un seient addicional, en una bicicleta o demés cicles en urbanes i interurbanes.": "Transport en cicle",
+    "rgc|154.2|Transportar, en una bicicleta o demés cicles, un menor de fins a 22 Kg en un seient no homologat en vies urbanes i interurbanes.": "Transport en cicle",
+    "rgc|154.3-a|Transportar, en una bicicleta o demés cicles, persones o càrrega, arrossegant-la, caient total o parcialment, o desplaçar-se de manera perillosa en vies urbanes i interurbanes.": "Transport en cicle",
+    "rgc|154.3-b|Transportar, en una bicicleta o demés cicles, persones o càrrega, comprometent l’estabilitat del vehicle, en vies urbanes i interurbanes.": "Transport en cicle",
+    "rgc|154.3-c|Transportar, en una bicicleta o demés cicles, persones o càrrega, ocultant els dispositius d’enllumenat o de senyalització òptica, en vies urbanes i interurbanes.": "Transport en cicle",
+    "rgc|154.4|Transportar en un remolc o semiremolc d’una bicicleta o demés cicles, animals de més de 15 Kg de pes o de càrrega, en vies urbanes i interurbanes.": "Transport en cicle",
+    "rgc|155.1|Circular amb un patí, monopatí o vehicle anàleg en condicions diferents de les fixades per l’autoritat municipal.": "Patins i VMP",
+    "rgc|155.2|No circular, un VMP, pel carril dret en una via que disposa d’almenys dos carrils de circulació per sentit.": "Patins i VMP",
+    "rgc|155.2|No deixar, el conductor d’un vehicle a motor, una separació mínima de 5 metres amb els VMP que el precedeixen en el mateix carril.": "Patins i VMP",
+    "rgc|155.2|Posar en perill, el conductor d’un vehicle a motor, a un VMP, en un avançament.": "Patins i VMP",
+    "rgc|155.3|Conduir un vehicle de mobilitat personal un menor de 15 anys.": "Patins i VMP",
+    "rgc|155.4|No utilitzar, el conductor, d’un vehicle de mobilitat personal el braç per advertir la resta dels usuaris de la via sobre les maniobres que hagin d’efectuar.": "Patins i VMP",
+    "rgc|155.5|No portar, el vehicle de mobilitat personal, l’enllumenat encès durant la nit.": "Patins i VMP",
+    "rgc|157|No respectar, el conductor del vehicle ressenyat, les restriccions de circulació imposades per l’autoritat competent per motius mediambientals.": "Patins i VMP",
+    "rgc|2|Comportar-se entorpint la circulació, originant perill, perjudicis o molèsties (indicar comportament)": "Conducta a la via",
+    "rgc|3.1|Conduir de forma negligent (indicar la conducta)": "Conducta a la via",
+    "rgc|3.1|Conduir de forma temerària (indicar detalladament el tipus de conducció)": "Conducta a la via",
+    "rgc|4.2|Llençar a la via objectes o matèries que entorpeixin o facin perillosa la circulació": "Objectes i obstacles",
+    "rgc|6|Llençar a la via o proximitats qualsevol objecte que pot produir incendis o accidents": "Objectes i obstacles",
+    "rgc|7.1|Circular amb vehicle amb nivells d'emissió de sorolls o gasos per damunt dels límits": "Soroll i emissions",
+    "rgc|117.1|No utilitzar o utilitzar inadequadament el cinturó de seguretat (*pts only conductor)": "Cinturó i retenció infantil",
+    "rgc|117.3|Circular amb menor ≤135 cm al seient posterior sense sistema de subjecció homologat": "Cinturó i retenció infantil",
+    "rgc|117.3|Circular amb menor ≤135 cm al seient davanter sense sistema de subjecció homologat": "Cinturó i retenció infantil",
+    "rgc|117.5|No tenir instal·lats en el vehicle els cinturons de seguretat (quan és obligatori)": "Cinturó i retenció infantil",
+    "rgc|118.1|No utilitzar o utilitzar inadequadament el casc de protecció homologat": "Protecció de motociclistes",
+    "rgc|118.3|No utilitzar armilla reflectant d'alta visibilitat estant fora del vehicle a la calçada/voral": "Protecció de ciclistes i VMP",
+    "rgc|18.1|Circular amb pantalles visuals incompatibles amb l'atenció permanent a la conducció": "Atenció i control",
+    "rgc|18.2|Conduir amb cascos o auriculars connectats a aparells receptors/reproductors de so": "Dispositius electrònics",
+    "rgc|18.2|Conduir utilitzant telèfon mòbil, navegadors o sistemes que requereixen intervenció manual": "Dispositius electrònics",
+    "rgc|19.1|Circular amb vehicle amb la superfície de cristall que no permet visibilitat diàfana (làmines/adhesius)": "Vidres i visibilitat",
+    "rgc|19.2|Col·locar en un vehicle vidres tintats o acolorits no homologats": "Vidres i visibilitat",
+    "rgc|143.1-B|No respectar el llum vermell d'un semàfor (vehicle)": "Semàfors generals",
+    "rgc|143.1-B|Entrar en intersecció regulada per semàfor quan emet llum vermell (obstrucció)": "Semàfors generals",
+    "rgc|143.1-B|No respectar el llum vermell intermitent d'un semàfor o dels llums vermells alternatius": "Semàfors generals",
+    "rgc|143.1-B|No detenir-se, podent fer-ho sense perill, davant llum groc no intermitent": "Semàfors generals",
+    "rgc|143.1-C|Ocupar un carril quan ho prohibeix el llum vermell en forma d'aspa (semàfor quadrat)": "Semàfors específics",
+    "rgc|145.2-A|No obeir senyal de \"cediu el pas\"": "Prioritat vertical",
+    "rgc|145.2-A|No detenir-se davant senyal de detenció obligatòria (STOP)": "Prioritat vertical",
+    "rgc|147.2-A|No respectar una línia longitudinal contínua": "Prioritat pintada",
+    "rgc|141.1|No obeir les ordres dels agents en servei de regulació del trànsit": "Agents i abalisament",
+    "rgc|140|No instal·lar els senyals d'obres posant en greu risc la seguretat viària": "Obres i senyals",
+    "rgc|64.a|No respectar la prioritat de pas dels ciclistes al carril bici, pas per a ciclistes o voral": "Prioritat ciclista",
+    "rgc|64.a|No respectar la prioritat de pas dels ciclistes en grup (primer ja ha iniciat el creuament)": "Prioritat de vianants",
+    "rgc|65.1.a|No respectar la prioritat de pas dels vianants en pas degudament senyalitzat": "Prioritat d’animals",
+    "rgc|65.1.b|Girar per entrar en altra via sense donar prioritat als vianants que la travessen": "Prioritat d’animals",
+    "rgc|65.3.a|Circular sense cedir el pas a una tropa en formació, fila escolar o comitiva organitzada": "Prioritat de vianants",
+    "rgc|46.1|Circular sense moderar la velocitat quan les circumstàncies ho exigeixen (indicar circumstàncies)": "Velocitat i condicions",
+    "rgc|48.1|Circular a velocitat superior a la limitació genèrica (veure barem)": "Velocitat i condicions",
+    "rgc|49.1|Circular a velocitat anormalment reduïda sense causa, entorpint la marxa d'un altre vehicle": "Límits urbans",
+    "rgc|54.1|Circular sense la distància de seguretat (risc de col·lisió en cas de frenada brusca)": "Frenada i distància",
+    "rgc|29.2|Circular en sentit contrari en via de doble sentit (contramà)": "Posició en doble sentit",
+    "rgc|40.2|Circular per carril reversible en sentit contrari a l'estipulat": "Carrils especials",
+    "rgc|85.4|Avançar a ciclistes sense mantenir distància lateral de 1,5 metres": "Avançament d’usuaris vulnerables",
+    "rgc|87.1.d|Avançar en túnel d'un sol carril al sentit de circulació": "Avançament prohibit",
+    "rgc|20|Conduir amb taxa d'alcohol en aire espirat >0,25 mg/l (conductors generals majors d'edat) — veure barem": "Alcoholèmia",
+    "rgc|20|Conduir vehicles especials (transport, menors, urgències...) amb taxa >0,15 mg/l — veure barem": "Alcoholèmia",
+    "rgc|21|No sotmetre's a les proves de detecció alcohòlica (conductor implicat en accident, denunciat, control)": "Negativa a les proves",
+    "rgc|26.1|No procedir el personal sanitari a l'obtenció de mostres per a la detecció d'alcohol": "Mostres sanitàries",
+    "rgc|91.1|Parar o estacionar el vehicle obstaculitzant la circulació o constituint risc per a altres usuaris": "Posició d’aturada",
+    "rgc|94.2|Estacionar en revolts, túnels, pas a nivell, pas de vianants, intersecció, doble fila, vorera...": "Estacionament prohibit",
+    "rgc|94.1|Parar en zones prohibides (revolts, semàfor, pas a nivell, pas ciclistes/vianants...)": "Parada prohibida",
+    "rgc|38.1|Circular per autopista/autovia amb ciclomotor, bicicleta (*majors de 14 per voral autovia ok)": "Accés a vies",
+    "rgc|37.1|Circular en sentit contrari a l'ordenat per l'Autoritat per raons de fluïdesa/seguretat": "Accés a vies",
+    "rgc|80.4|Circular marxa enrere en un tram llarg de via constituint circulació en sentit contrari": "Marxa enrere",
+    "rgc|129.2.a|Detenir el vehicle creant un nou perill en trobar-se implicat en un accident": "Accident i auxili",
+    "rgc|129.2.b|No facilitar la identitat als agents o no col·laborar en un accident de circulació": "Accident i auxili",
+    "rgc|129.2.b|Fugir del lloc de l'accident sense facilitar dades (hit and run)": "Accident i auxili",
+    "rgc|129.2.f|No facilitar la identitat a altres persones implicades en accident": "Accident i auxili",
+    "rgc|130.1|No senyalitzar eficaçment vehicle immobilitzat a la calçada o caiguda de càrrega": "Avaria i retirada",
+    "rgc|9.1|Transportar persones en nombre superior al de places autoritzades": "Ocupants i massa",
+    "rgc|9.1|Transportar persones augmentant en un 50% les places autoritzades (exclòs conductor)": "Ocupants i massa",
+    "rgc|12.2|Transportar passatger menor de 12 anys en ciclomotor o motocicleta": "Moto i passatger",
+    "rgc|13.2|Circular sense autorització especial amb càrrega indivisible que excedeix dimensions reglamentàries": "Subjecció de la càrrega",
+    "rgc|14.1.a|Circular amb càrrega que pot arrossegar-se, caure o desplaçar-se per ruïllos (condicionament)": "Subjecció de la càrrega",
+    "rgc|14.2|Circular sense cobrir matèries que produeixen pols o que poden caure": "Càrrega sortint",
+    "rgc|120.1|Excedir en >50% els temps de conducció establerts (transport terrestre)": "Ocupants i massa",
+    "rgcond|1.1|Conduir vehicle de motor o ciclomotor sense haver obtingut mai permís o llicència (delicte penal)": "Autorització del conductor",
+    "rgcond|1.1|Conduir amb permís que no habilita per al vehicle (AM, A1, A2, A, B / C, D, E)": "Autorització del conductor",
+    "rgcond|1.1|Conduir amb autorització que manca de validesa per no haver complert requisits administratius": "Autorització del conductor",
+    "rgcond|3.1|Conduir incomplint les condicions restrictives de la llicència o permís (indicar condició)": "Autorització del conductor",
+    "rgcond|3.2|Conduir vehicle de motor sense portar la corresponent llicència o permís de conduir": "Autorització del conductor",
+    "rgcond|3.2|Conduir vehicle amb la llicència o permís no vigent per pèrdua total de punts": "Suspensió cautelar",
+    "rgcond|12.4|Conduir amb l'autorització administrativa caducada": "Autorització del conductor",
+    "rgcond|39.3|Conduir tenint el permís suspès com a mesura cautelar": "Suspensió cautelar",
+    "rgcond|25.1|Conduir vehicle que realitza transport de mercaderies perilloses sense autorització especial": "Suspensió cautelar",
+    "rgv|19|No tenir, el vehicle ressenyat, els recanvis o accessoris reglamentaris (les motocicletes han de portar una armilla reflectora d’alta visibilitat que compleixi els requisits dels equips de protecció individual).": "Equipament del vehicle",
+    "rgv|1.1|Circular sense haver obtingut l'autorització administrativa del vehicle (permís de circulació)": "Autorització del vehicle",
+    "rgv|1.2|Circular amb vehicle amb el permís de circulació suspès": "Autorització del vehicle",
+    "rgv|9.3|Circular amb vehicle a motor arrossegant caravana/remolc lleuger sense targeta ITV": "Inspecció tècnica",
+    "rgv|10.1|No presentar a la ITV periòdica en termini el vehicle (autorització per llicència/permís)": "Inspecció tècnica",
+    "rgv|10.1|Circular sense autorització per circular per ITV desfavorable": "Inspecció tècnica",
+    "rgv|10.1|Circular amb ITV negativa per incomplir condicions que afecten greument la seguretat viària": "Inspecció tècnica",
+    "rgv|11.2|Circular amb vehicle sense el nombre reglamentari de miralls retrovisors eficaços": "Inspecció tècnica",
+    "rgv|11.12|No portar instal·lat tacògraf o limitador de velocitat (estant-hi obligat)": "Components tècnics",
+    "rgv|12|Circular incomplint condicions reglamentàries (especificar incompliment)": "Components tècnics",
+    "rgv|12.5.1|Circular amb pneumàtics sense dibuix a la banda de rodament o amb deformacions/talls": "Components tècnics",
+    "rgv|16|Circular sense els dispositius d'enllumenat i senyalització òptica reglamentaris (detallar)": "Components tècnics",
+    "rgv|19|No tenir els recanvis o accessoris reglamentaris (V-16, roda recanvi, armilla reflectant…)": "Equipament del vehicle",
+    "rgv|22.1|Circular amb bicicleta que no reuneix les condicions tècniques reglamentàries": "Equipament del vehicle",
+    "rgv|22 RGV|No disposar i exhibir en un VMP l'etiqueta identificativa (M0000BBB o Z0000BBB) o la placa de marcatge del fabricant": "Registre del VMP",
+    "rgv|22 RGV|No inscriure un VMP al Registre Nacional de Vehicles (DGT)": "Registre del VMP",
+    "rgv|22 RGV|No complir requisits tècnics de l'Annex XXI RGV que afecten greument la seguretat viària (manipulació control velocitat, modificació estructural)": "Condicions tècniques del VMP",
+    "rgv|22 RGV|No complir requisits tècnics de l'Annex XXI RGV (sistema d'il·luminació, rodes, etc.)": "Condicions tècniques del VMP",
+    "rgv|22 RGV|No complir requisits tècnics de l'Annex XXI RGV (dispositiu sonor, cavallet, etc.)": "Condicions tècniques del VMP",
+    "rgv|25.1|Circular sense les plaques de matrícula corresponents (vehicles matriculats)": "Identificació i circulació",
+    "rgv|26.1|Circular sense portar la corresponent autorització administrativa (indicar quina)": "Identificació i circulació",
+    "rgv|28.6|Circular amb un tren turístic sense haver obtingut l'autorització especial": "Identificació i circulació",
+    "rgv|32.1|No haver efectuat el titular la notificació de transferència en termini reglamentari": "Canvis registrals",
+    "rgv|32.3|No haver efectuat l'adquirent la sol·licitud de renovació del permís de circulació": "Canvis registrals",
+    "rgv|34|Circular amb vehicle que ha estat donat de baixa": "Matrícules i permisos temporals",
+    "rgv|49.1|No ajustar-se les plaques de matrícula a les prescripcions reglamentàries": "Matrícules i permisos temporals",
+    "rgv|42.1|Circular amb vehicle sense haver obtingut el permís temporal corresponent": "Matrícules i permisos temporals",
+    "rgv|43.1|Circular amb permís temporal per a particulars caducat": "Matrícules i permisos temporals",
+    "rgv|44.2|Circular amb permís temporal d'empreses per vehicle no matriculat a Espanya caducat": "Matrícules i permisos temporals",
+    "rgv|46.3|Circular amb plaques temporals per a finalitats diferents de les establertes reglamentàriament": "Matrícules i permisos temporals",
+    "seg|2.1|Llicència de conducció": "classes",
+    "seg|2.1|Permís AM": "classes",
+    "seg|2.1|Permís A2, A1 o A": "classes",
+    "seg|2.1|Permís B i B+E": "classes",
+    "seg|2.1|Permís C1, C1+E, C i C+E": "classes",
+    "seg|2.1|Permís D1, D1+E, D i D+E": "classes",
+    "seg|2.1|Vehicle Personal Lleuger (VPL)": "Assegurança obligatòria",
+    "seg|2.1|VMP considerat vehicle a motor": "Assegurança obligatòria",
+    "seg|2.1|Vehicle ressenyat": "Assegurança obligatòria",
+    "rgv|14.1 RGC|Conduir bicicleta/VMP amb presència de drogues a l'organisme (sense pèrdua de punts)": "Drogues i alcohol",
+    "rgv|20 RGC|Conduir VMP amb taxa d'alcohol superior a la permesa (general 0,25 mg/L)": "Alcoholèmia",
+    "rgv|21 RGC|Negativa a sotmetre's a les proves d'alcohol/drogues conduint VMP": "Negativa a les proves",
+    "rgv|18.2 RGC|Conduir VMP utilitzant cascos o auriculars connectats a aparells receptors/reproductors": "Dispositius electrònics",
+    "rgv|18.1 RGC|Conduir VMP utilitzant manualment dispositius mòbils sense mans lliures": "Dispositius electrònics",
+    "rgv|121 RGC|Circular un VMP per vorera, zona de vianants o espais peatonals (excepte ordenança municipal)": "Vorera i bicicletes",
+    "rgv|35 LSV|Circular un VMP per autopista o autovia (prohibit)": "Accés a vies",
+    "rgv|9 RGC|Transportar passatgers en un VMP no dissenyat per a això (1 sola plaça)": "Ocupants i massa",
+    "rgv|118 RGC|No utilitzar casc de protecció (segons ordenança municipal · ex.: BCN obligatori)": "Protecció de ciclistes i VMP",
+    "rgv|98 RGC|Circular un VMP sense enllumenat en condicions de baixa visibilitat (de nit, fums, etc.)": "Llums en circulació",
+    "rgv|4 LSV|Circular un VMP a més de la velocitat per disseny (manipulació) — passa a ciclomotor": "Condicions tècniques del VMP",
+    "rgv|22 RGV|No disposar i exhibir en un VMP l'etiqueta identificativa (M0000BBB o Z0000BBB) o la placa de marcatge": "Registre del VMP",
+    "rgv|22 RGV|No complir Annex XXI RGV en aspectes que afecten greument la seguretat viària (manipulació velocitat, modificació estructural)": "Condicions tècniques del VMP",
+    "rgv|22 RGV|No complir Annex XXI RGV (sistema d'il·luminació, rodes, etc.)": "Condicions tècniques del VMP",
+    "rgv|22 RGV|No complir Annex XXI RGV (dispositiu sonor, cavallet, etc.)": "Condicions tècniques del VMP",
+    "rgv|Manual DGT|Circular un VMP sense certificat de circulació (només VMP comercialitzats des 22/01/2024)": "Registre del VMP",
+    "rgv|2.1 RDL 8/2004 · DA 1a Llei 5/2025|Circular amb un VPL certificat i inscrit sense AOV vigent NOU 2026": "Assegurança obligatòria",
+    "rgv|2.1 Llei RC i Asseg.|Circular amb un VMP considerat vehicle a motor (per MOM al RNV) sense AOV CRÍTIC": "Assegurança obligatòria"
+  }
+}
